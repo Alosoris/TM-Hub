@@ -1246,6 +1246,210 @@ a.proj:hover{background:var(--mx-s3,var(--hover))}
 .road li.now{background:var(--mx-pk2,var(--accent-soft))}
 .cta .wait{background:var(--mx-pk2,var(--accent-soft))}
 
+
+/* ===== archipel du travail ===== */
+*{min-width:0}
+.mini{max-width:1320px;margin:0 auto;padding:22px 100px 0 24px;display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap}
+.mbrand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:1.05rem;letter-spacing:-.01em}
+.mlogo{width:30px;height:30px;color:var(--accent)}
+.mwho{margin-left:auto;font-size:.85rem;color:var(--muted)}
+.arr{width:18px;height:18px;flex:none;transition:transform .25s ease}
+a:hover .arr{transform:translateX(3px)}
+.arrow{color:var(--accent);font-family:var(--f-serif);font-style:italic}
+.vlbl{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.intro{max-width:1320px;margin:0 auto;padding:44px 24px 8px}
+.intro h1{margin:0;font-family:var(--f-display);font-weight:600;font-size:clamp(2.2rem,4.4vw,3.6rem);letter-spacing:-.04em;line-height:1.02;max-width:18ch}
+.intro h1 em{font-family:var(--f-serif);font-style:italic;font-weight:400;color:var(--accent)}
+.intro p{margin:14px 0 0;color:var(--muted);max-width:62ch;font-size:1.05rem}
+.tchip{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--bg);box-shadow:0 0 0 1px var(--line);text-decoration:none;color:var(--ink);transition:box-shadow .2s ease,transform .2s ease}
+.tchip:hover{box-shadow:0 0 0 1.5px var(--accent);transform:translateY(-1px)}
+.tchip .pico,.tchip .pico svg{width:26px;height:26px}
+.tchip>span:not(.pico){display:flex;flex-direction:column;flex:1}.tchip b{font-family:var(--f-display);font-weight:600;font-size:.95rem}.tchip small{font-size:.76rem;color:var(--muted)}
+.tchip .arr{color:var(--accent)}
+svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+svg.links path{fill:none;stroke-width:2.5;stroke-linecap:round}
+svg.links .l-done{stroke:var(--accent)}
+svg.links .l-now{stroke:var(--accent);stroke-dasharray:2 7}
+svg.links .l-next{stroke:var(--line);stroke-dasharray:2 7}
+svg.links .l-branch{stroke:color-mix(in srgb,var(--accent) 45%,var(--line));stroke-dasharray:8 8}
+
+.arch-page{padding-top:56px}
+.arch .sec-head{margin-bottom:16px}.arch .sec-head h2{font-size:2rem}
+.map{position:relative;height:min(72vh,640px);min-height:420px;border-radius:32px;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:radial-gradient(70% 90% at 50% 40%,color-mix(in srgb,var(--accent) 6%,var(--bg)),color-mix(in srgb,var(--accent) 2%,var(--bg)));
+  box-shadow:inset 0 0 0 1px var(--line)}
+.map.grab{cursor:grabbing}
+.world{position:absolute;left:0;top:0;transform-origin:0 0}
+.links3{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.links3 path{fill:none;stroke-width:1.6;stroke-linecap:round}
+.k-done,.k-now{stroke:var(--accent)}.k-next{stroke:color-mix(in srgb,var(--ink) 28%,var(--bg))}.k-branch{stroke:color-mix(in srgb,var(--accent) 55%,var(--bg))}
+.isl{position:absolute;width:0;height:0;outline:none}
+.isl .sheet{position:absolute;left:calc(var(--S)/-2);top:calc(var(--S)/-2);width:var(--S);height:var(--S);border-radius:calc(var(--S)*.17);transform:rotateX(58deg) rotateZ(-45deg);transform-style:preserve-3d;
+  background:color-mix(in srgb,var(--ink) 5%,var(--bg));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 14%,transparent),-10px 12px 22px -6px rgba(120,10,90,.16);
+  transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease;cursor:pointer}
+.sheet.done{background:linear-gradient(135deg,#ff3fcf,#f50fb4);box-shadow:-14px 16px 30px -8px rgba(200,10,150,.4)}
+.sheet.now{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--pink-line,var(--line)),-14px 16px 30px -8px rgba(160,20,120,.25)}
+.sheet.branch{background:color-mix(in srgb,var(--accent) 6%,var(--bg));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 35%,transparent),-10px 12px 22px -6px rgba(160,20,120,.18)}
+.sheet::before{content:"";position:absolute;inset:0;border-radius:inherit;background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:20% 20%;--gl:color-mix(in srgb,var(--ink) 7%,transparent)}
+.sheet.done::before{--gl:rgba(255,255,255,.22)}.sheet.now::before{--gl:color-mix(in srgb,var(--accent) 14%,transparent)}
+.isl.open .sheet{transform:rotateX(58deg) rotateZ(-45deg) translateZ(10px);box-shadow:-24px 28px 40px -10px rgba(160,20,120,.35)}
+.lay{position:absolute;inset:12%;transform:translateZ(var(--z));transition:transform .55s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+
+.lay svg{width:100%;height:100%;overflow:visible}
+.ax{fill:none;stroke-width:1.6;stroke:color-mix(in srgb,var(--accent) 45%,transparent)}.done .ax{stroke:rgba(255,255,255,.7)}
+.rg{fill:rgba(255,255,255,.3);stroke:#fff;stroke-width:1;stroke-dasharray:3 3}
+.cv{fill:none;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round;stroke:var(--accent);filter:drop-shadow(-3px 4px 2px rgba(120,10,90,.25))}
+.done .cv{stroke:#fff}
+.pt{fill:#fff;stroke:var(--accent);stroke-width:1.5}
+.mv{offset-rotate:0deg;offset-distance:52%}
+.isl.open .mv{animation:mv 2.6s ease-in-out infinite alternate}
+@keyframes mv{from{offset-distance:12%}to{offset-distance:88%}}
+.bd{fill:color-mix(in srgb,var(--accent) 22%,transparent)}
+.draw{stroke-dasharray:1 1}
+.isl.open .draw{animation:draw 2.8s ease-in-out infinite}
+@keyframes draw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+.br{fill:color-mix(in srgb,var(--accent) 70%,var(--bg));transform-box:fill-box;transform-origin:50% 100%}
+.isl.open .grow{animation:grow 1.6s ease-in-out infinite alternate}
+@keyframes grow{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.lk rect,.lk path{fill:none;stroke:color-mix(in srgb,var(--ink) 35%,transparent);stroke-width:2.6}
+.nm{position:absolute;left:0;top:calc(var(--H)/2 + 16px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;pointer-events:none}
+.nm b{font-family:var(--f-display);font-weight:600;font-size:1.12rem;letter-spacing:-.01em}
+.small .nm b{font-size:.95rem;color:var(--muted)}
+.nm .pico,.nm .pico svg{width:24px;height:24px}
+.pop{position:absolute;left:0;top:calc(var(--H)/2 + 50px);transform:translate(-50%,6px);width:250px;padding:14px 16px;border-radius:18px;background:var(--bg);
+  box-shadow:0 0 0 1px var(--line),0 18px 40px -16px rgba(120,10,90,.35);display:flex;flex-direction:column;gap:8px;opacity:0;visibility:hidden;transition:opacity .2s ease,transform .25s ease,visibility 0s .25s;z-index:5;cursor:default}
+.isl.open .pop{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .2s ease,transform .25s ease}
+.isl.open{z-index:4}
+.pk{font-family:var(--f-display);font-weight:600;font-size:.98rem}.pk .arrow{font-family:var(--f-serif)}
+.pop p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.4}
+.pf{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.pf .status{white-space:nowrap}
+.pf .go{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:14px;background:var(--accent);color:var(--accent-ink,#fff);text-decoration:none;font-weight:535;font-size:.86rem}
+.ctrl{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:6px;z-index:6}
+.cb{all:unset;box-sizing:border-box;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 4px 12px -6px rgba(0,0,0,.2);cursor:pointer;font:600 1.2rem/1 var(--f-body)}
+.cb:hover{color:var(--accent)}.cb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.cb svg{width:18px;height:18px}
+.hint{position:absolute;left:16px;bottom:14px;font-size:.78rem;color:var(--muted);background:color-mix(in srgb,var(--bg) 80%,transparent);padding:5px 10px;border-radius:999px;pointer-events:none}
+@media (max-width:600px){.map{height:min(70vh,520px)}.hint{font-size:.7rem;max-width:calc(100% - 90px)}}
+@media (prefers-reduced-motion:reduce){.sheet,.lay{transition:none}.isl .mv,.isl .draw,.isl .grow{animation:none!important}}
+
+/* ---- îles en verre liquide (le verre est un calque : la feuille garde sa 3D) ---- */
+.isl .sheet,.sheet.done,.sheet.now,.sheet.branch{background:none;box-shadow:-16px 20px 34px -10px var(--gsh,rgba(120,10,90,.22))}
+.sheet>.gl{position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.2) 55%,rgba(255,255,255,.3));
+  -webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.45),inset -1px -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.22),inset 0 0 16px rgba(255,255,255,.12)}
+.sheet.done>.gl{background:linear-gradient(135deg,rgba(245,60,195,.8),rgba(245,15,180,.6) 55%,rgba(240,90,230,.68))}
+.sheet.done{--gsh:rgba(200,10,150,.38)}
+.sheet.now>.gl{background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,214,243,.35) 55%,rgba(255,255,255,.5))}.sheet.now{--gsh:rgba(170,20,130,.28)}
+.sheet.next>.gl{background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(240,240,244,.25) 55%,rgba(255,255,255,.35))}.sheet.next{--gsh:rgba(60,40,70,.14)}
+.sheet.branch>.gl{background:linear-gradient(135deg,rgba(255,235,250,.65),rgba(252,118,254,.18) 55%,rgba(255,255,255,.38))}.sheet.branch{--gsh:rgba(170,20,130,.2)}
+.sheet::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 26%,rgba(255,255,255,0) 76%,rgba(255,255,255,.08) 100%)}
+:root[data-theme="dark"] .sheet.now>.gl,:root[data-theme="dark"] .sheet.next>.gl,:root[data-theme="dark"] .sheet.branch>.gl{background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03) 55%,rgba(255,255,255,.06))}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sheet.now>.gl,:root:not([data-theme="light"]) .sheet.next>.gl,:root:not([data-theme="light"]) .sheet.branch>.gl{background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03) 55%,rgba(255,255,255,.06))}}
+.isl.open .sheet{box-shadow:-26px 32px 46px -12px var(--gsh,rgba(120,10,90,.3))}
+/* ---- illustration à plat au repos, debout au survol ---- */
+.lay{transition:opacity .3s ease}
+.isl.open .lay{opacity:0}
+.stand{position:absolute;left:50%;top:50%;width:118%;height:100%;transform-style:preserve-3d;transform-origin:50% 100%;
+  transform:translate(-50%,-100%) rotateZ(45deg) rotateX(-90deg) scaleY(0);opacity:0;transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .25s ease;pointer-events:none}
+.isl.open .stand{transform:translate(-50%,-100%) rotateZ(45deg) rotateX(-90deg) scaleY(1);opacity:1}
+.sglass{position:absolute;inset:0;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.16));box-shadow:inset 1px 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(255,255,255,.5),0 10px 24px -10px rgba(120,10,90,.3)}
+.sheet.done .sglass{background:linear-gradient(180deg,rgba(255,120,220,.55),rgba(245,15,180,.3))}
+.slay{position:absolute;inset:4%;transform:translateZ(var(--z))}
+.slay svg{width:100%;height:100%;overflow:visible}
+/* illustration debout : toujours en rose (lisible sur fond clair) */
+.stand .cv,.done .stand .cv{stroke:var(--accent)}
+.stand .ax,.done .stand .ax{stroke:color-mix(in srgb,var(--accent) 50%,transparent)}
+.stand .rg{fill:color-mix(in srgb,var(--accent) 14%,transparent);stroke:var(--accent)}
+/* ---- plein écran de repli ---- */
+.map.fs{position:fixed;inset:0;z-index:50;height:auto;border-radius:0}
+.map:fullscreen{border-radius:0;height:100%}
+
+/* ===== 1 · îlots des chapitres (visibles en zoomant) ===== */
+.islet{position:absolute;width:0;height:0;outline:none;text-decoration:none;color:var(--ink);opacity:0;visibility:hidden;transition:opacity .35s ease var(--d),visibility 0s .35s;z-index:2}
+.near .islet{opacity:1;visibility:visible;transition:opacity .35s ease var(--d)}
+.ish{position:absolute;left:-17px;top:-17px;width:34px;height:34px;border-radius:9px;transform:rotateX(58deg) rotateZ(-45deg);
+  background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.2));box-shadow:inset 1px 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent),-6px 8px 14px -6px rgba(120,10,90,.25);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.islet::before{content:"";position:absolute;left:-56px;top:-26px;width:112px;height:76px;border-radius:20px}
+.ish,.il{pointer-events:none}
+.islet:hover .ish,.islet:focus-visible .ish{transform:rotateX(58deg) rotateZ(-45deg) translateZ(8px);background:linear-gradient(135deg,rgba(245,60,195,.8),rgba(245,15,180,.55))}
+.il{position:absolute;left:0;top:18px;transform:translateX(-50%);width:110px;text-align:center;font-size:.74rem;line-height:1.2;color:var(--muted);font-weight:535}
+.islet:hover .il{color:var(--accent)}
+.il .cn{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.islet:hover .cn{color:var(--accent)}
+.ilinks{position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.near .ilinks{opacity:1}
+.ilinks path{stroke:color-mix(in srgb,var(--accent) 25%,transparent);stroke-width:1;stroke-dasharray:2 5;fill:none}
+/* ===== 2 · la marée : étapes à venir à moitié immergées ===== */
+.sheet.next,.sheet.branch{transform:rotateX(58deg) rotateZ(-45deg) translateZ(-6px)}
+.water{position:absolute;inset:-16%;border-radius:40%;transform:translateZ(5px);pointer-events:none;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 16%,rgba(255,255,255,.55)) 55%,transparent 100%),
+  repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.0) 0 7px,rgba(255,255,255,.35) 8px 9px);
+  background-blend-mode:normal;opacity:.85;animation:ripple 4s ease-in-out infinite}
+@keyframes ripple{50%{transform:translateZ(5px) scale(1.06);opacity:.7}}
+:root[data-theme="dark"] .water{background:radial-gradient(closest-side,rgba(120,40,120,.45) 55%,transparent 100%),repeating-radial-gradient(circle,rgba(255,255,255,0) 0 7px,rgba(255,255,255,.12) 8px 9px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .water{background:radial-gradient(closest-side,rgba(120,40,120,.45) 55%,transparent 100%),repeating-radial-gradient(circle,rgba(255,255,255,0) 0 7px,rgba(255,255,255,.12) 8px 9px)}}
+.isl.open .sheet.next,.isl.open .sheet.branch{transform:rotateX(58deg) rotateZ(-45deg) translateZ(4px)}
+/* ===== 3 · les « swaps » qui circulent ===== */
+.pp{fill:var(--accent)}.pp-done,.pp-now{filter:drop-shadow(0 0 3px var(--accent))}
+.pp-next{fill:color-mix(in srgb,var(--ink) 30%,var(--bg))}.pp-branch{fill:color-mix(in srgb,var(--accent) 50%,var(--bg))}
+/* ===== 4 · minicarte ===== */
+.mm{position:absolute;left:14px;top:14px;width:200px;padding:8px;border-radius:16px;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px var(--line),0 6px 18px -10px rgba(0,0,0,.3);z-index:6;cursor:pointer}
+.mm svg{display:block;width:100%;height:auto}
+.mml path{fill:none;stroke:color-mix(in srgb,var(--accent) 45%,transparent);stroke-width:10}
+.mmi{fill:color-mix(in srgb,var(--ink) 16%,var(--bg))}.mmi.done{fill:var(--accent)}.mmi.now{fill:color-mix(in srgb,var(--accent) 45%,var(--bg))}
+.mmv{fill:color-mix(in srgb,var(--accent) 8%,transparent);stroke:var(--accent);stroke-width:12}
+.map:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* ===== 5 · brouillard : la partie inexplorée de la carte ===== */
+.fogzone{position:absolute;pointer-events:none;z-index:3;
+  -webkit-mask-image:radial-gradient(circle var(--r,300px) at var(--cx,-999px) var(--cy,-999px),transparent 0,rgba(0,0,0,.25) 45%,#000 100%);
+          mask-image:radial-gradient(circle var(--r,300px) at var(--cx,-999px) var(--cy,-999px),transparent 0,rgba(0,0,0,.25) 45%,#000 100%)}
+.fogin{position:absolute;inset:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%);
+  background:
+   radial-gradient(38% 30% at 28% 36%,var(--fg) 0,transparent 70%),
+   radial-gradient(30% 26% at 52% 58%,var(--fg) 0,transparent 70%),
+   radial-gradient(34% 28% at 70% 34%,var(--fg) 0,transparent 70%),
+   radial-gradient(40% 32% at 46% 22%,var(--fg2) 0,transparent 72%),
+   radial-gradient(44% 34% at 62% 70%,var(--fg2) 0,transparent 72%),
+   linear-gradient(var(--fg3),var(--fg3));
+  --fg:color-mix(in srgb,var(--bg) 88%,var(--accent));--fg2:color-mix(in srgb,var(--bg) 80%,transparent);--fg3:color-mix(in srgb,var(--bg) 62%,transparent);
+  animation:drift 40s ease-in-out infinite alternate}
+:root[data-theme="dark"] .fogin{--fg:color-mix(in srgb,var(--bg) 70%,#8a4f86);--fg2:color-mix(in srgb,#2a2030 85%,transparent);--fg3:color-mix(in srgb,#1d1720 72%,transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fogin{--fg:color-mix(in srgb,var(--bg) 70%,#8a4f86);--fg2:color-mix(in srgb,#2a2030 85%,transparent);--fg3:color-mix(in srgb,#1d1720 72%,transparent)}}
+@keyframes drift{to{background-position:60px -30px,-40px 20px,30px 40px,-50px -20px,20px 30px,0 0}}
+.isl.open{z-index:5}
+.hint{max-width:calc(100% - 90px)}
+
+
+/* ===== illustration continue de la volatilité (reprise de la bannière du site) ===== */
+.vhc{width:100%;height:100%;overflow:visible}
+.vhc .vp{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(-3px 4px 2px rgba(120,10,90,.2))}
+.vhc .vd{fill:var(--accent);filter:drop-shadow(0 0 7px var(--accent))}
+.vhc .veq{fill:var(--accent);font:italic 30px var(--f-serif)}
+.vhc .hc-box{fill:color-mix(in srgb,var(--accent) 12%,transparent);stroke:color-mix(in srgb,var(--accent) 70%,transparent);stroke-width:1.4;opacity:0;clip-path:inset(0 100% 0 0);
+  transition:clip-path 700ms cubic-bezier(.23,1,.32,1),opacity 200ms cubic-bezier(.23,1,.32,1),fill 200ms ease}
+.vhc .hc-box.on{opacity:1;clip-path:inset(0 0 0 0)}
+.vhc .hc-box.out{fill:color-mix(in srgb,var(--accent) 4%,transparent);stroke-dasharray:3 3}
+.vhc .hc-ex{fill:none;stroke:var(--accent);stroke-width:2.4;opacity:0;transform:scale(.9);transform-box:fill-box;transform-origin:center;transition:opacity 160ms,transform 160ms cubic-bezier(.23,1,.32,1)}
+.vhc .hc-ex.on{opacity:1;transform:none}
+/* ===== ondulations de l'eau autour des îles ===== */
+.rip{position:absolute;left:50%;top:50%;width:118%;height:118%;margin:-59% 0 0 -59%;border-radius:36%;pointer-events:none;transform:translateZ(-1px) scale(.9);opacity:0;
+  animation:rip 9s ease-out infinite;--crest:rgba(255,255,255,.95);--wv:var(--accent)}
+.rip::before,.rip::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.rip::before{border:3px solid transparent;
+  background:linear-gradient(135deg,var(--crest) 0%,color-mix(in srgb,var(--wv) 35%,var(--crest)) 40%,color-mix(in srgb,var(--wv) 60%,transparent) 75%,color-mix(in srgb,var(--wv) 30%,transparent)) border-box;
+  -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
+.rip::after{inset:1px;box-shadow:3px 4px 6px -2px color-mix(in srgb,var(--wv) 38%,transparent),-2px -2px 5px -2px var(--crest),inset 2px 3px 5px -3px color-mix(in srgb,var(--wv) 30%,transparent)}
+.rip.r2{animation-delay:3s}.rip.r3{animation-delay:6s}
+@keyframes rip{0%{transform:translateZ(-1px) scale(.9);opacity:0;}14%{opacity:.6;transform:translateZ(2px) scale(1)}55%{transform:translateZ(1px) scale(1.3)}100%{transform:translateZ(-1px) scale(1.55);opacity:0;}}
+.ish .rip{width:150%;height:150%;margin:-75% 0 0 -75%;animation-duration:7s}
+:root[data-theme="dark"] .rip{--crest:rgba(255,215,255,.6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rip{--crest:rgba(255,215,255,.6)}}
+@media (prefers-reduced-motion:reduce){.rip{animation:none;opacity:.3;transform:translateZ(-1px) scale(1.2)}}
+@media (max-width:700px){.mm{width:130px}}
+@media (prefers-reduced-motion:reduce){.parts{display:none}.water{animation:none}}
+
+.arch{margin-top:8px}.arch .sec-head{margin-bottom:22px}
 </style>
 </head>
 <body>
@@ -1286,7 +1490,7 @@ a.proj:hover{background:var(--mx-s3,var(--hover))}
             <h3 class="ttl"><span class="pico" aria-hidden="true"><svg viewBox="-140 -140 280 280"><path d="M-122.0 -125.0 L-123.1 -124.8 L-124.1 -124.1 L-124.8 -123.1 L-125.0 -122.0 L-125.0 122.0 L-124.8 123.1 L-124.1 124.1 L-123.1 124.8 L-122.0 125.0 L122.0 125.0 L123.1 124.8 L124.1 124.1 L124.7 123.3 L125.0 122.2 L125.0 114.8 L124.8 114.0 L124.4 113.2 L123.7 112.5 L123.0 112.2 L122.2 112.0 L114.8 111.8 L107.6 111.4 L96.0 110.2 L88.8 109.2 L83.1 108.3 L75.9 106.9 L70.2 105.6 L64.6 104.2 L57.6 102.2 L50.7 100.0 L45.2 98.1 L38.4 95.6 L33.0 93.4 L26.3 90.5 L19.8 87.3 L10.7 82.6 L1.9 77.5 L-6.7 72.1 L-13.8 67.1 L-20.8 61.8 L-28.7 55.4 L-36.3 48.6 L-43.6 41.6 L-50.6 34.2 L-57.3 26.5 L-63.6 18.5 L-69.6 10.3 L-74.4 3.0 L-79.8 -5.7 L-84.7 -14.6 L-89.2 -23.7 L-94.0 -34.3 L-96.6 -41.1 L-98.6 -46.5 L-100.9 -53.4 L-102.6 -59.0 L-104.2 -64.6 L-105.9 -71.6 L-108.3 -83.0 L-109.2 -88.8 L-110.2 -96.0 L-111.4 -107.6 L-111.8 -114.8 L-112.0 -122.2 L-112.2 -123.0 L-112.5 -123.7 L-113.0 -124.3 L-113.7 -124.7 L-114.4 -124.9Z" fill="currentColor"/></svg></span><span>Présentation CLMM</span></h3>
             <p>Un cours interactif sur les CLMM : on part de x·y = k, on le déforme pas à pas jusqu'à Uniswap v3, et chaque formule se manipule dans des laboratoires.</p>
             <div class="tags"><span>Uniswap v2 → v3</span><span>√P et ticks</span><span>Frais</span><span>Perte impermanente</span><span>Laboratoires</span></div>
-            <div class="cta"><span class="url">dex-v3-presentation.vercel.app<br><span class="upd" data-repo="Alosoris/DEX-v3-pr-sentation">Mis à jour le <time datetime="2026-11-28">28 novembre 2026</time></span></span><span class="go">Ouvrir<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <div class="cta"><span class="url">dex-v3-presentation.vercel.app<br><span class="upd" data-repo="Alosoris/DEX-v3-pr-sentation">Mis à jour le <time datetime="2026-12-18">18 décembre 2026</time></span></span><span class="go">Ouvrir<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           </div>
         </a>
 
@@ -1308,7 +1512,7 @@ a.proj:hover{background:var(--mx-s3,var(--hover))}
             <h3 class="ttl"><span class="pico" aria-hidden="true"><svg viewBox="-140 -140 280 280"><path d="M-125.0 -0.0 L-125.0 -1.5 L-124.8 -3.0 L-124.6 -4.5 L-124.4 -6.1 L-124.0 -7.6 L-123.6 -9.1 L-123.1 -10.6 L-122.5 -12.1 L-121.8 -13.6 L-121.1 -15.1 L-120.3 -16.6 L-119.4 -18.1 L-118.4 -19.7 L-117.3 -21.2 L-116.2 -22.7 L-115.0 -24.2 L-113.7 -25.7 L-112.3 -27.2 L-110.9 -28.7 L-109.4 -30.2 L-107.8 -31.8 L-106.1 -33.3 L-104.3 -34.8 L-102.5 -36.3 L-100.6 -37.8 L-98.6 -39.3 L-96.5 -40.8 L-94.4 -42.3 L-92.1 -43.9 L-89.8 -45.4 L-87.5 -46.9 L-85.0 -48.4 L-82.5 -49.9 L-79.8 -51.4 L-77.1 -52.9 L-74.4 -54.5 L-71.5 -56.0 L-68.6 -57.5 L-65.6 -59.0 L-62.5 -60.5 L-59.3 -62.0 L-56.1 -63.5 L-52.8 -65.0 L-49.4 -66.6 L-45.9 -68.1 L-42.3 -69.6 L-38.7 -71.1 L-35.0 -72.6 L-31.2 -74.1 L-27.3 -75.6 L-23.4 -77.1 L-19.4 -78.7 L-15.3 -80.2 L-11.1 -81.7 L-6.8 -83.2 L-2.5 -84.7 L1.9 -86.2 L6.4 -87.7 L11.0 -89.2 L15.6 -90.8 L20.4 -92.3 L25.2 -93.8 L30.0 -95.3 L35.0 -96.8 L40.0 -98.3 L45.2 -99.8 L50.4 -101.3 L55.6 -102.8 L61.0 -104.4 L66.4 -105.9 L71.9 -107.4 L77.5 -108.9 L83.2 -110.4 L88.9 -111.9 L94.7 -113.4 L100.6 -114.9 L106.6 -116.5 L112.7 -118.0 Q125.0 -121.0 125.0 -114.0 L125.0 114.0 Q125.0 121.0 112.7 118.0 L106.6 116.5 L100.6 114.9 L94.7 113.4 L88.9 111.9 L83.2 110.4 L77.5 108.9 L71.9 107.4 L66.4 105.9 L61.0 104.4 L55.6 102.8 L50.4 101.3 L45.2 99.8 L40.0 98.3 L35.0 96.8 L30.0 95.3 L25.2 93.8 L20.4 92.3 L15.6 90.8 L11.0 89.2 L6.4 87.7 L1.9 86.2 L-2.5 84.7 L-6.8 83.2 L-11.1 81.7 L-15.3 80.2 L-19.4 78.7 L-23.4 77.1 L-27.3 75.6 L-31.2 74.1 L-35.0 72.6 L-38.7 71.1 L-42.3 69.6 L-45.9 68.1 L-49.4 66.6 L-52.8 65.0 L-56.1 63.5 L-59.3 62.0 L-62.5 60.5 L-65.6 59.0 L-68.6 57.5 L-71.5 56.0 L-74.4 54.5 L-77.1 52.9 L-79.8 51.4 L-82.5 49.9 L-85.0 48.4 L-87.5 46.9 L-89.8 45.4 L-92.1 43.9 L-94.4 42.3 L-96.5 40.8 L-98.6 39.3 L-100.6 37.8 L-102.5 36.3 L-104.3 34.8 L-106.1 33.3 L-107.8 31.8 L-109.4 30.2 L-110.9 28.7 L-112.3 27.2 L-113.7 25.7 L-115.0 24.2 L-116.2 22.7 L-117.3 21.2 L-118.4 19.7 L-119.4 18.1 L-120.3 16.6 L-121.1 15.1 L-121.8 13.6 L-122.5 12.1 L-123.1 10.6 L-123.6 9.1 L-124.0 7.6 L-124.4 6.1 L-124.6 4.5 L-124.8 3.0 L-125.0 1.5 L-125.0 0.0Z" fill="currentColor"/></svg></span><span>Étude sur la volatilité</span></h3>
             <p>Les rendements logarithmiques, quatre estimateurs de volatilité comparés, puis la conversion de σ en largeur de plage selon l'horizon de réajustement et le risque de sortie accepté. Un laboratoire applique tout cela aux données de six pools.</p>
             <div class="tags"><span>Close-to-close</span><span>Parkinson</span><span>Garman-Klass</span><span>EWMA</span><span>Largeur de plage</span><span>6 pools</span></div>
-            <div class="cta"><span class="url">volatilit-labo.vercel.app<br><span class="upd" data-repo="Alosoris/Volatilit--labo">Mis à jour le <time datetime="2026-12-02">2 décembre 2026</time></span></span><span class="go">Ouvrir<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <div class="cta"><span class="url">volatilit-labo.vercel.app<br><span class="upd" data-repo="Alosoris/Volatilit--labo">Mis à jour le <time datetime="2026-12-18">18 décembre 2026</time></span></span><span class="go">Ouvrir<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           </div>
         </a>
 
@@ -1327,19 +1531,21 @@ a.proj:hover{background:var(--mx-s3,var(--hover))}
       </div>
     </section>
 
-    <section aria-labelledby="h-road">
-      <div class="sec-head">
-        <h2 id="h-road">Le <em>fil</em> du travail</h2>
-        <p>Après le mécanisme, le travail étudie une relation à la fois, chacune dans une étape dédiée.</p>
-      </div>
-      <ol class="road">
-        <li class="done"><span class="k"><span class="star" aria-hidden="true"></span>Fait</span><b>Le mécanisme des CLMM</b><span class="d">Produit constant, plages de prix, ticks, frais et risques.</span></li>
-        <li class="now"><span class="k"><span class="star" aria-hidden="true"></span>En cours</span><b>La volatilité</b><span class="d">Ordres de grandeur, estimateurs, et choix de la largeur de plage.</span></li>
-        <li><span class="k"><span class="star" aria-hidden="true"></span>Ensuite</span><b>Volatilité <span class="arrow">→</span> volume</b><span class="d">Les jours agités génèrent-ils plus d'échanges ?</span></li>
-        <li><span class="k"><span class="star" aria-hidden="true"></span>Ensuite</span><b>Volume <span class="arrow">→</span> TVL</b><span class="d">Comment la liquidité déposée suit les frais.</span></li>
-        <li><span class="k"><span class="star" aria-hidden="true"></span>Ensuite</span><b>Et ainsi de suite</b><span class="d">Jusqu'au rendement (APR) d'une position.</span></li>
-      </ol>
-    </section>
+    <section class="arch" aria-labelledby="h-arch">
+  <div class="sec-head"><h2 id="h-arch">L'<em>archipel</em> du travail</h2><p>Après le mécanisme, le travail étudie une relation à la fois, chacune sur sa propre île. Cliquer sur une île pour s'y rendre, sur un îlot pour ouvrir le chapitre.</p></div>
+  <div class="map" id="map" tabindex="0" aria-label="Carte de l'archipel : glisser pour se déplacer, molette ou pincement pour zoomer, flèches pour passer d'une île à l'autre">
+    <div class="world" id="world" style="width:2240px;height:800px">
+      <svg class="ilinks" viewBox="0 0 2240 800" width="2240" height="800" aria-hidden="true"><path d="M300 330 L530 452"/><path d="M300 330 L412 506"/><path d="M300 330 L269 519"/><path d="M300 330 L132 488"/><path d="M300 330 L35 419"/><path d="M300 330 L0 330"/><path d="M300 330 L35 241"/><path d="M300 330 L132 172"/><path d="M300 330 L269 141"/><path d="M300 330 L412 154"/><path d="M300 330 L530 208"/><path d="M900 400 L654 302"/><path d="M900 400 L746 243"/><path d="M900 400 L870 216"/><path d="M900 400 L999 226"/><path d="M900 400 L1109 271"/><path d="M900 400 L1079 546"/><path d="M900 400 L964 580"/><path d="M900 400 L836 580"/><path d="M900 400 L721 546"/></svg>
+      <svg class="links3" viewBox="0 0 2240 800" width="2240" height="800" aria-hidden="true"><path id="lk-n2" class="k-done" d="M415 330C600 330 600 400 785 400"/><path id="lk-n3" class="k-now" d="M1015 400C1138 400 1138 290 1262 290"/><path id="lk-n4" class="k-next" d="M1378 290C1440 290 1440 410 1502 410"/><path id="lk-n5" class="k-next" d="M1618 410C1680 410 1680 300 1742 300"/><path id="lk-b1" class="k-branch" d="M1858 300C1940 300 1940 300 1940 531"/><g class="parts"><circle class="pp pp-done" r="3"><animateMotion dur="11.0s" repeatCount="indefinite" begin="-0.00s" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#lk-n2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.14;.86;1" dur="11.0s" repeatCount="indefinite" begin="-0.00s"/><animate attributeName="r" values="0.90;3;3;0.90" keyTimes="0;.14;.86;1" dur="11.0s" repeatCount="indefinite" begin="-0.00s"/></circle><circle class="pp pp-done" r="3"><animateMotion dur="11.0s" repeatCount="indefinite" begin="-5.50s" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#lk-n2"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.14;.86;1" dur="11.0s" repeatCount="indefinite" begin="-5.50s"/><animate attributeName="r" values="0.90;3;3;0.90" keyTimes="0;.14;.86;1" dur="11.0s" repeatCount="indefinite" begin="-5.50s"/></circle><circle class="pp pp-now" r="3"><animateMotion dur="11.0s" repeatCount="indefinite" begin="-0.00s" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#lk-n3"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.14;.86;1" dur="11.0s" repeatCount="indefinite" begin="-0.00s"/><animate attributeName="r" values="0.90;3;3;0.90" keyTimes="0;.14;.86;1" dur="11.0s" repeatCount="indefinite" begin="-0.00s"/></circle><circle class="pp pp-now" r="3"><animateMotion dur="11.0s" repeatCount="indefinite" begin="-5.50s" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#lk-n3"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.14;.86;1" dur="11.0s" repeatCount="indefinite" begin="-5.50s"/><animate attributeName="r" values="0.90;3;3;0.90" keyTimes="0;.14;.86;1" dur="11.0s" repeatCount="indefinite" begin="-5.50s"/></circle><circle class="pp pp-next" r="2.4"><animateMotion dur="16.0s" repeatCount="indefinite" begin="-0.00s" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#lk-n4"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.14;.86;1" dur="16.0s" repeatCount="indefinite" begin="-0.00s"/><animate attributeName="r" values="0.72;2.4;2.4;0.72" keyTimes="0;.14;.86;1" dur="16.0s" repeatCount="indefinite" begin="-0.00s"/></circle><circle class="pp pp-next" r="2.4"><animateMotion dur="16.0s" repeatCount="indefinite" begin="-0.00s" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#lk-n5"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.14;.86;1" dur="16.0s" repeatCount="indefinite" begin="-0.00s"/><animate attributeName="r" values="0.72;2.4;2.4;0.72" keyTimes="0;.14;.86;1" dur="16.0s" repeatCount="indefinite" begin="-0.00s"/></circle><circle class="pp pp-branch" r="2.4"><animateMotion dur="16.0s" repeatCount="indefinite" begin="-0.00s" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#lk-b1"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.14;.86;1" dur="16.0s" repeatCount="indefinite" begin="-0.00s"/><animate attributeName="r" values="0.72;2.4;2.4;0.72" keyTimes="0;.14;.86;1" dur="16.0s" repeatCount="indefinite" begin="-0.00s"/></circle></g></svg>
+      <a class="islet" href="https://dex-v3-presentation.vercel.app/#c1" target="_blank" rel="noopener" style="left:530px;top:452px;--d:0.00s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">1.</span>&nbsp;Échanger sans intermédiaire</span></a><a class="islet" href="https://dex-v3-presentation.vercel.app/#c2" target="_blank" rel="noopener" style="left:412px;top:506px;--d:0.03s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">2.</span>&nbsp;Le produit constant</span></a><a class="islet" href="https://dex-v3-presentation.vercel.app/#c3" target="_blank" rel="noopener" style="left:269px;top:519px;--d:0.06s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">3.</span>&nbsp;La liquidité concentrée</span></a><a class="islet" href="https://dex-v3-presentation.vercel.app/#c4" target="_blank" rel="noopener" style="left:132px;top:488px;--d:0.09s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">4.</span>&nbsp;Tout en √P</span></a><a class="islet" href="https://dex-v3-presentation.vercel.app/#labo" target="_blank" rel="noopener" style="left:35px;top:419px;--d:0.12s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">5.</span>&nbsp;Labo : une position</span></a><a class="islet" href="https://dex-v3-presentation.vercel.app/#swap" target="_blank" rel="noopener" style="left:0px;top:330px;--d:0.15s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">6.</span>&nbsp;Labo : un échange</span></a><a class="islet" href="https://dex-v3-presentation.vercel.app/#c7" target="_blank" rel="noopener" style="left:35px;top:241px;--d:0.18s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">7.</span>&nbsp;Ticks et frais</span></a><a class="islet" href="https://dex-v3-presentation.vercel.app/#c8" target="_blank" rel="noopener" style="left:132px;top:172px;--d:0.21s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">8.</span>&nbsp;Les risques</span></a><a class="islet" href="https://dex-v3-presentation.vercel.app/#alice" target="_blank" rel="noopener" style="left:269px;top:141px;--d:0.24s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">9.</span>&nbsp;Le mois d'Alice</span></a><a class="islet" href="https://dex-v3-presentation.vercel.app/#reel" target="_blank" rel="noopener" style="left:412px;top:154px;--d:0.27s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">10.</span>&nbsp;Dans la réalité</span></a><a class="islet" href="https://dex-v3-presentation.vercel.app/#arbre" target="_blank" rel="noopener" style="left:530px;top:208px;--d:0.30s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">11.</span>&nbsp;L'arbre des formules</span></a><a class="islet" href="https://volatilit-labo.vercel.app/#c1" target="_blank" rel="noopener" style="left:654px;top:302px;--d:0.00s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">1.</span>&nbsp;Mesurer une variation</span></a><a class="islet" href="https://volatilit-labo.vercel.app/#c2" target="_blank" rel="noopener" style="left:746px;top:243px;--d:0.03s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">2.</span>&nbsp;La volatilité</span></a><a class="islet" href="https://volatilit-labo.vercel.app/#c3" target="_blank" rel="noopener" style="left:870px;top:216px;--d:0.06s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">3.</span>&nbsp;Les estimateurs</span></a><a class="islet" href="https://volatilit-labo.vercel.app/#c4" target="_blank" rel="noopener" style="left:999px;top:226px;--d:0.09s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">4.</span>&nbsp;WBTC / ETH</span></a><a class="islet" href="https://volatilit-labo.vercel.app/#c5" target="_blank" rel="noopener" style="left:1109px;top:271px;--d:0.12s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">5.</span>&nbsp;De σ à la plage</span></a><a class="islet" href="https://volatilit-labo.vercel.app/#c6" target="_blank" rel="noopener" style="left:1079px;top:546px;--d:0.15s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">6.</span>&nbsp;Score d'efficacité</span></a><a class="islet" href="https://volatilit-labo.vercel.app/#pools" target="_blank" rel="noopener" style="left:964px;top:580px;--d:0.18s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">7.</span>&nbsp;Les six pools</span></a><a class="islet" href="https://volatilit-labo.vercel.app/#vlab" target="_blank" rel="noopener" style="left:836px;top:580px;--d:0.21s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">8.</span>&nbsp;Labo : la volatilité</span></a><a class="islet" href="https://volatilit-labo.vercel.app/#c9" target="_blank" rel="noopener" style="left:721px;top:546px;--d:0.24s"><span class="ish"><i class="rip"></i></span><span class="il"><span class="cn">9.</span>&nbsp;Les limites</span></a>
+      <div class="isl done big" data-id="n1" tabindex="0" style="left:300px;top:330px;--S:168px;--H:126px"><div class="sheet done"><i class="rip"></i><i class="rip r2"></i><i class="rip r3"></i><div class="gl"></div><div class="lay" style="--z:0px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M12 10V88H92" class="ax"/></svg></div><div class="lay" style="--z:10px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="36" y="12" width="32" height="76" rx="3" class="rg"/></svg></div><div class="lay" style="--z:22px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="14.0,18.0 16.0,30.0 18.0,38.6 20.0,45.0 22.0,50.0 24.0,54.0 26.0,57.3 28.0,60.0 30.0,62.3 32.0,64.3 34.0,66.0 36.0,67.5 38.0,68.8 40.0,70.0 42.0,71.1 44.0,72.0 46.0,72.9 48.0,73.6 50.0,74.3 52.0,75.0 54.0,75.6 56.0,76.2 58.0,76.7 60.0,77.1 62.0,77.6 64.0,78.0 66.0,78.4 68.0,78.8 70.0,79.1 72.0,79.4 74.0,79.7 76.0,80.0 78.0,80.3 80.0,80.5 82.0,80.8 84.0,81.0 86.0,81.2 88.0,81.4 90.0,81.6" class="cv"/><circle cx="52" cy="75.0" r="3.6" class="pt"/></svg></div><div class="stand"><div class="slay" style="--z:0px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M12 10V88H92" class="ax"/></svg></div><div class="slay" style="--z:5px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="36" y="12" width="32" height="76" rx="3" class="rg"/></svg></div><div class="slay" style="--z:11px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="14.0,18.0 16.0,30.0 18.0,38.6 20.0,45.0 22.0,50.0 24.0,54.0 26.0,57.3 28.0,60.0 30.0,62.3 32.0,64.3 34.0,66.0 36.0,67.5 38.0,68.8 40.0,70.0 42.0,71.1 44.0,72.0 46.0,72.9 48.0,73.6 50.0,74.3 52.0,75.0 54.0,75.6 56.0,76.2 58.0,76.7 60.0,77.1 62.0,77.6 64.0,78.0 66.0,78.4 68.0,78.8 70.0,79.1 72.0,79.4 74.0,79.7 76.0,80.0 78.0,80.3 80.0,80.5 82.0,80.8 84.0,81.0 86.0,81.2 88.0,81.4 90.0,81.6" class="cv"/><circle r="3.6" class="pt mv" style="offset-path:path('M14.0 18.0 L16.0 30.0 L18.0 38.6 L20.0 45.0 L22.0 50.0 L24.0 54.0 L26.0 57.3 L28.0 60.0 L30.0 62.3 L32.0 64.3 L34.0 66.0 L36.0 67.5 L38.0 68.8 L40.0 70.0 L42.0 71.1 L44.0 72.0 L46.0 72.9 L48.0 73.6 L50.0 74.3 L52.0 75.0 L54.0 75.6 L56.0 76.2 L58.0 76.7 L60.0 77.1 L62.0 77.6 L64.0 78.0 L66.0 78.4 L68.0 78.8 L70.0 79.1 L72.0 79.4 L74.0 79.7 L76.0 80.0 L78.0 80.3 L80.0 80.5 L82.0 80.8 L84.0 81.0 L86.0 81.2 L88.0 81.4 L90.0 81.6')"/></svg></div></div></div><div class="nm"><span class="pico" aria-hidden="true"><svg viewBox="-140 -140 280 280"><path d="M-122.0 -125.0 L-123.1 -124.8 L-124.1 -124.1 L-124.8 -123.1 L-125.0 -122.0 L-125.0 122.0 L-124.8 123.1 L-124.1 124.1 L-123.1 124.8 L-122.0 125.0 L122.0 125.0 L123.1 124.8 L124.1 124.1 L124.7 123.3 L125.0 122.2 L125.0 114.8 L124.8 114.0 L124.4 113.2 L123.7 112.5 L123.0 112.2 L122.2 112.0 L114.8 111.8 L107.6 111.4 L96.0 110.2 L88.8 109.2 L83.1 108.3 L75.9 106.9 L70.2 105.6 L64.6 104.2 L57.6 102.2 L50.7 100.0 L45.2 98.1 L38.4 95.6 L33.0 93.4 L26.3 90.5 L19.8 87.3 L10.7 82.6 L1.9 77.5 L-6.7 72.1 L-13.8 67.1 L-20.8 61.8 L-28.7 55.4 L-36.3 48.6 L-43.6 41.6 L-50.6 34.2 L-57.3 26.5 L-63.6 18.5 L-69.6 10.3 L-74.4 3.0 L-79.8 -5.7 L-84.7 -14.6 L-89.2 -23.7 L-94.0 -34.3 L-96.6 -41.1 L-98.6 -46.5 L-100.9 -53.4 L-102.6 -59.0 L-104.2 -64.6 L-105.9 -71.6 L-108.3 -83.0 L-109.2 -88.8 L-110.2 -96.0 L-111.4 -107.6 L-111.8 -114.8 L-112.0 -122.2 L-112.2 -123.0 L-112.5 -123.7 L-113.0 -124.3 L-113.7 -124.7 L-114.4 -124.9Z" fill="currentColor"/></svg></span><b>Présentation CLMM</b></div><div class="pop"><span class="pk">Le mécanisme des CLMM</span><p>Produit constant, plages de prix, ticks, frais et risques.</p><div class="pf"><span class="status on">En ligne</span><a class="go" href="https://dex-v3-presentation.vercel.app/" target="_blank" rel="noopener">Ouvrir<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div><div class="isl now big" data-id="n2" tabindex="0" style="left:900px;top:400px;--S:168px;--H:126px"><div class="sheet now"><i class="rip"></i><i class="rip r2"></i><i class="rip r3"></i><div class="gl"></div><div class="lay" style="--z:0px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M10 10V90H92" class="ax"/></svg></div><div class="lay" style="--z:10px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="12.0,39.9 15.2,36.2 18.4,32.1 21.6,26.1 24.8,24.5 28.0,20.0 31.2,31.2 34.4,33.4 37.6,27.3 40.8,27.0 44.0,22.5 47.2,31.9 50.4,33.9 53.6,39.4 56.8,39.1 60.0,38.3 63.2,47.0 66.4,51.0 69.6,53.4 72.8,44.7 76.0,39.8 79.2,45.9 82.4,40.3 85.6,46.6 88.8,43.9 92.0,49.9 92.0,65.9 88.8,59.9 85.6,62.6 82.4,56.3 79.2,61.9 76.0,55.8 72.8,60.7 69.6,69.4 66.4,67.0 63.2,63.0 60.0,54.3 56.8,55.1 53.6,55.4 50.4,49.9 47.2,47.9 44.0,38.5 40.8,43.0 37.6,43.3 34.4,49.4 31.2,47.2 28.0,36.0 24.8,40.5 21.6,42.1 18.4,48.1 15.2,52.2 12.0,55.9" class="bd"/></svg></div><div class="lay" style="--z:22px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="12.0,47.9 15.2,44.2 18.4,40.1 21.6,34.1 24.8,32.5 28.0,28.0 31.2,39.2 34.4,41.4 37.6,35.3 40.8,35.0 44.0,30.5 47.2,39.9 50.4,41.9 53.6,47.4 56.8,47.1 60.0,46.3 63.2,55.0 66.4,59.0 69.6,61.4 72.8,52.7 76.0,47.8 79.2,53.9 82.4,48.3 85.6,54.6 88.8,51.9 92.0,57.9" class="cv"/></svg></div><div class="stand"><div class="slay" style="--z:6px"><svg class="vhc" viewBox="0 0 320 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><defs><clipPath id="vhcClip"><rect x="0" y="2" width="320" height="164"/></clipPath><linearGradient id="vhcEdge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="vhcMask" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="200"><rect x="0" y="2" width="320" height="164" fill="url(#vhcEdge)"/></mask></defs><g clip-path="url(#vhcClip)" mask="url(#vhcMask)"><g class="vw"><g class="vb"></g><path class="vp" d=""/><g class="ve"></g></g></g><circle class="vd" r="7" cx="262" cy="72"/><text class="veq" x="160" y="192" text-anchor="middle">a = σ√T · z</text></svg></div></div></div><div class="nm"><span class="pico" aria-hidden="true"><svg viewBox="-140 -140 280 280"><path d="M-125.0 -0.0 L-125.0 -1.5 L-124.8 -3.0 L-124.6 -4.5 L-124.4 -6.1 L-124.0 -7.6 L-123.6 -9.1 L-123.1 -10.6 L-122.5 -12.1 L-121.8 -13.6 L-121.1 -15.1 L-120.3 -16.6 L-119.4 -18.1 L-118.4 -19.7 L-117.3 -21.2 L-116.2 -22.7 L-115.0 -24.2 L-113.7 -25.7 L-112.3 -27.2 L-110.9 -28.7 L-109.4 -30.2 L-107.8 -31.8 L-106.1 -33.3 L-104.3 -34.8 L-102.5 -36.3 L-100.6 -37.8 L-98.6 -39.3 L-96.5 -40.8 L-94.4 -42.3 L-92.1 -43.9 L-89.8 -45.4 L-87.5 -46.9 L-85.0 -48.4 L-82.5 -49.9 L-79.8 -51.4 L-77.1 -52.9 L-74.4 -54.5 L-71.5 -56.0 L-68.6 -57.5 L-65.6 -59.0 L-62.5 -60.5 L-59.3 -62.0 L-56.1 -63.5 L-52.8 -65.0 L-49.4 -66.6 L-45.9 -68.1 L-42.3 -69.6 L-38.7 -71.1 L-35.0 -72.6 L-31.2 -74.1 L-27.3 -75.6 L-23.4 -77.1 L-19.4 -78.7 L-15.3 -80.2 L-11.1 -81.7 L-6.8 -83.2 L-2.5 -84.7 L1.9 -86.2 L6.4 -87.7 L11.0 -89.2 L15.6 -90.8 L20.4 -92.3 L25.2 -93.8 L30.0 -95.3 L35.0 -96.8 L40.0 -98.3 L45.2 -99.8 L50.4 -101.3 L55.6 -102.8 L61.0 -104.4 L66.4 -105.9 L71.9 -107.4 L77.5 -108.9 L83.2 -110.4 L88.9 -111.9 L94.7 -113.4 L100.6 -114.9 L106.6 -116.5 L112.7 -118.0 Q125.0 -121.0 125.0 -114.0 L125.0 114.0 Q125.0 121.0 112.7 118.0 L106.6 116.5 L100.6 114.9 L94.7 113.4 L88.9 111.9 L83.2 110.4 L77.5 108.9 L71.9 107.4 L66.4 105.9 L61.0 104.4 L55.6 102.8 L50.4 101.3 L45.2 99.8 L40.0 98.3 L35.0 96.8 L30.0 95.3 L25.2 93.8 L20.4 92.3 L15.6 90.8 L11.0 89.2 L6.4 87.7 L1.9 86.2 L-2.5 84.7 L-6.8 83.2 L-11.1 81.7 L-15.3 80.2 L-19.4 78.7 L-23.4 77.1 L-27.3 75.6 L-31.2 74.1 L-35.0 72.6 L-38.7 71.1 L-42.3 69.6 L-45.9 68.1 L-49.4 66.6 L-52.8 65.0 L-56.1 63.5 L-59.3 62.0 L-62.5 60.5 L-65.6 59.0 L-68.6 57.5 L-71.5 56.0 L-74.4 54.5 L-77.1 52.9 L-79.8 51.4 L-82.5 49.9 L-85.0 48.4 L-87.5 46.9 L-89.8 45.4 L-92.1 43.9 L-94.4 42.3 L-96.5 40.8 L-98.6 39.3 L-100.6 37.8 L-102.5 36.3 L-104.3 34.8 L-106.1 33.3 L-107.8 31.8 L-109.4 30.2 L-110.9 28.7 L-112.3 27.2 L-113.7 25.7 L-115.0 24.2 L-116.2 22.7 L-117.3 21.2 L-118.4 19.7 L-119.4 18.1 L-120.3 16.6 L-121.1 15.1 L-121.8 13.6 L-122.5 12.1 L-123.1 10.6 L-123.6 9.1 L-124.0 7.6 L-124.4 6.1 L-124.6 4.5 L-124.8 3.0 L-125.0 1.5 L-125.0 0.0Z" fill="currentColor"/></svg></span><b>Étude sur la volatilité</b></div><div class="pop"><span class="pk">La volatilité</span><p>Ordres de grandeur, estimateurs de σ et choix de la largeur de plage.</p><div class="pf"><span class="status wip">En développement</span><a class="go" href="https://volatilit-labo.vercel.app/" target="_blank" rel="noopener">Ouvrir<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div><div class="isl next small" data-id="n3" tabindex="0" style="left:1320px;top:290px;--S:88px;--H:66px"><div class="sheet next"><i class="rip"></i><i class="rip r2"></i><i class="rip r3"></i><div class="gl"></div><div class="water"></div><div class="lay" style="--z:10px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><g class="lk" transform="translate(38 34)"><rect x="2" y="14" width="20" height="16" rx="4"/><path d="M6 14v-4a6 6 0 0 1 12 0v4"/></g></svg></div><div class="stand"><div class="slay" style="--z:5px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><g class="lk" transform="translate(38 34)"><rect x="2" y="14" width="20" height="16" rx="4"/><path d="M6 14v-4a6 6 0 0 1 12 0v4"/></g></svg></div></div></div><div class="nm"><b>Volatilité <span class="arrow">→</span> volume</b></div><div class="pop"><span class="pk">Ensuite</span><p>Les jours agités génèrent-ils plus d'échanges ?</p><div class="pf"><span class="status soon">À venir</span></div></div></div><div class="isl next small" data-id="n4" tabindex="0" style="left:1560px;top:410px;--S:88px;--H:66px"><div class="sheet next"><i class="rip"></i><i class="rip r2"></i><i class="rip r3"></i><div class="gl"></div><div class="water"></div><div class="lay" style="--z:10px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><g class="lk" transform="translate(38 34)"><rect x="2" y="14" width="20" height="16" rx="4"/><path d="M6 14v-4a6 6 0 0 1 12 0v4"/></g></svg></div><div class="stand"><div class="slay" style="--z:5px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><g class="lk" transform="translate(38 34)"><rect x="2" y="14" width="20" height="16" rx="4"/><path d="M6 14v-4a6 6 0 0 1 12 0v4"/></g></svg></div></div></div><div class="nm"><b>Volume <span class="arrow">→</span> TVL</b></div><div class="pop"><span class="pk">Ensuite</span><p>Comment la liquidité déposée suit les frais.</p><div class="pf"><span class="status soon">À venir</span></div></div></div><div class="isl next small" data-id="n5" tabindex="0" style="left:1800px;top:300px;--S:88px;--H:66px"><div class="sheet next"><i class="rip"></i><i class="rip r2"></i><i class="rip r3"></i><div class="gl"></div><div class="water"></div><div class="lay" style="--z:10px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><g class="lk" transform="translate(38 34)"><rect x="2" y="14" width="20" height="16" rx="4"/><path d="M6 14v-4a6 6 0 0 1 12 0v4"/></g></svg></div><div class="stand"><div class="slay" style="--z:5px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><g class="lk" transform="translate(38 34)"><rect x="2" y="14" width="20" height="16" rx="4"/><path d="M6 14v-4a6 6 0 0 1 12 0v4"/></g></svg></div></div></div><div class="nm"><b>… jusqu'à l'APR</b></div><div class="pop"><span class="pk">Ensuite</span><p>Le rendement (APR) d'une position.</p><div class="pf"><span class="status soon">À venir</span></div></div></div><div class="isl branch small" data-id="b1" tabindex="0" style="left:1940px;top:560px;--S:88px;--H:66px"><div class="sheet branch"><i class="rip"></i><i class="rip r2"></i><i class="rip r3"></i><div class="gl"></div><div class="water"></div><div class="lay" style="--z:0px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M8 90H92" class="ax"/></svg></div><div class="lay" style="--z:14px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="12" y="70.5" width="8" height="17.5" rx="1.5" class="br"/></svg></div><div class="lay" style="--z:14px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="23" y="56.5" width="8" height="31.5" rx="1.5" class="br"/></svg></div><div class="lay" style="--z:14px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="34" y="39.0" width="8" height="49.0" rx="1.5" class="br"/></svg></div><div class="lay" style="--z:14px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="45" y="18.0" width="8" height="70.0" rx="1.5" class="br"/></svg></div><div class="lay" style="--z:14px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="56" y="39.0" width="8" height="49.0" rx="1.5" class="br"/></svg></div><div class="lay" style="--z:14px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="67" y="56.5" width="8" height="31.5" rx="1.5" class="br"/></svg></div><div class="lay" style="--z:14px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="78" y="70.5" width="8" height="17.5" rx="1.5" class="br"/></svg></div><div class="stand"><div class="slay" style="--z:0px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M8 90H92" class="ax"/></svg></div><div class="slay" style="--z:7px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="12" y="70.5" width="8" height="17.5" rx="1.5" class="br grow" style="animation-delay:0.12s"/></svg></div><div class="slay" style="--z:7px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="23" y="56.5" width="8" height="31.5" rx="1.5" class="br grow" style="animation-delay:0.24s"/></svg></div><div class="slay" style="--z:7px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="34" y="39.0" width="8" height="49.0" rx="1.5" class="br grow" style="animation-delay:0.36s"/></svg></div><div class="slay" style="--z:7px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="45" y="18.0" width="8" height="70.0" rx="1.5" class="br grow" style="animation-delay:0.48s"/></svg></div><div class="slay" style="--z:7px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="56" y="39.0" width="8" height="49.0" rx="1.5" class="br grow" style="animation-delay:0.60s"/></svg></div><div class="slay" style="--z:7px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="67" y="56.5" width="8" height="31.5" rx="1.5" class="br grow" style="animation-delay:0.72s"/></svg></div><div class="slay" style="--z:7px"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="78" y="70.5" width="8" height="17.5" rx="1.5" class="br grow" style="animation-delay:0.84s"/></svg></div></div></div><div class="nm"><b>Application aux DLMM</b></div><div class="pop"><span class="pk">Branche secondaire</span><p>Les résultats transposés à la liquidité en bacs (type Meteora).</p><div class="pf"><span class="status soon">Branche à venir</span></div></div></div>
+      <div class="fogzone" id="fog" style="left:1060px;top:-300px;width:1500px;height:1400px"><div class="fogin"></div></div>
+    </div>
+    <div class="mm" id="mm" aria-label="Minicarte"><svg viewBox="0 0 2240 800" preserveAspectRatio="xMidYMid meet"><g class="mml"><path d="M415 330C600 330 600 400 785 400"/><path d="M1015 400C1138 400 1138 290 1262 290"/><path d="M1378 290C1440 290 1440 410 1502 410"/><path d="M1618 410C1680 410 1680 300 1742 300"/><path d="M1858 300C1940 300 1940 300 1940 531"/></g><rect x="240" y="300" width="120" height="60" rx="14" class="mmi done" data-id="n1"/><rect x="840" y="370" width="120" height="60" rx="14" class="mmi now" data-id="n2"/><rect x="1286" y="272" width="68" height="36" rx="14" class="mmi next" data-id="n3"/><rect x="1526" y="392" width="68" height="36" rx="14" class="mmi next" data-id="n4"/><rect x="1766" y="282" width="68" height="36" rx="14" class="mmi next" data-id="n5"/><rect x="1906" y="542" width="68" height="36" rx="14" class="mmi branch" data-id="b1"/><rect id="mmv" class="mmv" x="0" y="0" width="10" height="10" rx="18"/></svg></div>
+    <div class="ctrl"><button type="button" class="cb" data-z="in" aria-label="Zoomer">+</button><button type="button" class="cb" data-z="out" aria-label="Dézoomer">−</button><button type="button" class="cb" data-z="fit" aria-label="Recentrer l'archipel" title="Recentrer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" class="cb" data-z="fs" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <span class="hint">Glisser · molette pour zoomer · flèches ← → pour passer d'une île à l'autre</span>
+  </div>
+</section>
 
   </main>
 </div>
@@ -1353,7 +1559,7 @@ a.proj:hover{background:var(--mx-s3,var(--hover))}
       <div class="ft-col">
         <span class="ft-h">Le projet</span>
         <a href="https://github.com/Alosoris/TM-Hub" target="_blank" rel="noopener">Code source sur GitHub ↗</a>
-        <span><span class="upd" data-repo="Alosoris/TM-Hub">Dernière mise à jour : <time datetime="2026-12-02">2 décembre 2026</time></span></span>
+        <span><span class="upd" data-repo="Alosoris/TM-Hub">Dernière mise à jour : <time datetime="2026-12-18">18 décembre 2026</time></span></span>
       </div>
       <div class="ft-col">
         <span class="ft-h">Réalisation</span>
@@ -1470,5 +1676,121 @@ a.proj:hover{background:var(--mx-s3,var(--hover))}
 
 })();
 </script>
+<script>{
+const map=document.getElementById('map'),world=document.getElementById('world'),mmv=document.getElementById('mmv');
+const POS={"n1": [300, 330], "n2": [900, 400], "n3": [1320, 290], "n4": [1560, 410], "n5": [1800, 300], "b1": [1940, 560]},HASH={"n1": "clmm", "n2": "volatilite", "n3": "volume", "n4": "tvl", "n5": "apr", "b1": "dlmm"},ORDER=['n1','n2','n3','n4','n5','b1'];
+const BX=150,BY=200,BW=1880,BH=460;let KMIN=.6;const KMAX=1.5;
+let cur={k:1,tx:0,ty:0},tgt={k:1,tx:0,ty:0},vel={x:0,y:0},dragging=false,raf=0,samples=[];
+const fog=document.getElementById('fog');const FX=1060,FY=-300;
+function fx(){const r=map.getBoundingClientRect(),k=cur.k;
+  const x0=-cur.tx/k,y0=-cur.ty/k,w=r.width/k,h=r.height/k;
+  mmv.setAttribute('x',x0);mmv.setAttribute('y',y0);mmv.setAttribute('width',w);mmv.setAttribute('height',h);
+  map.classList.toggle('near',k>=.95);
+  const cx=x0+w/2,cy=y0+h/2;
+  const rad=Math.max(w,h)*.32;fog.style.setProperty('--cx',(cx-FX)+'px');fog.style.setProperty('--cy',(cy-FY)+'px');fog.style.setProperty('--r',rad+'px');}
+function render(){world.style.transform=`translate(${cur.tx}px,${cur.ty}px) scale(${cur.k})`;fx();}
+function loop(){
+  if(!dragging&&(Math.abs(vel.x)>.05||Math.abs(vel.y)>.05)){tgt.tx+=vel.x;tgt.ty+=vel.y;vel.x*=.94;vel.y*=.94;}
+  const e=dragging?.6:(Math.abs(vel.x)+Math.abs(vel.y)>.05?.35:.14);
+  cur.k+=(tgt.k-cur.k)*e;cur.tx+=(tgt.tx-cur.tx)*e;cur.ty+=(tgt.ty-cur.ty)*e;render();
+  const still=Math.abs(tgt.k-cur.k)<1e-4&&Math.abs(tgt.tx-cur.tx)<.1&&Math.abs(tgt.ty-cur.ty)<.1&&Math.abs(vel.x)<.05&&Math.abs(vel.y)<.05;
+  raf=still&&!dragging?0:requestAnimationFrame(loop);}
+function kick(){if(!raf)raf=requestAnimationFrame(loop);}
+function fitT(){const r=map.getBoundingClientRect();const k=Math.min(1.25,Math.min(r.width/BW,r.height/BH)*.92);KMIN=Math.min(.6,k);return{k,tx:(r.width-BW*k)/2-BX*k,ty:(r.height-BH*k)/2-BY*k};}
+function fit(instant){tgt=fitT();vel={x:0,y:0};if(instant){cur={...tgt};render();}else kick();}
+function centerOn(x,y,k){const r=map.getBoundingClientRect();k=Math.min(KMAX,Math.max(KMIN,k));tgt={k,tx:r.width/2-x*k,ty:r.height/2-y*k};vel={x:0,y:0};kick();}
+function zoomAt(f,px,py){const nk=Math.min(KMAX,Math.max(KMIN,tgt.k*f));f=nk/tgt.k;tgt.tx=px-(px-tgt.tx)*f;tgt.ty=py-(py-tgt.ty)*f;tgt.k=nk;kick();}
+let curId=null;
+function flyTo(id,instant){const p=POS[id];if(!p)return;curId=id;centerOn(p[0],p[1]+40,1.2);if(instant){cur={...tgt};render();}
+  const el=document.querySelector('.isl[data-id="'+id+'"]');if(el)openIsl(el);
+  if(location.hash!=='#'+HASH[id]){try{history.replaceState(null,'','#'+HASH[id]);}catch(_){location.hash=HASH[id];}}}
+map.addEventListener('wheel',e=>{e.preventDefault();const r=map.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0012),e.clientX-r.left,e.clientY-r.top);},{passive:false});
+const pts=new Map();let moved=0,pinch=null,lastT=0;
+map.addEventListener('pointerdown',e=>{moved=0;if(e.target.closest('.ctrl,.pop,.mm,.islet'))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});map.setPointerCapture(e.pointerId);
+  dragging=true;vel={x:0,y:0};tgt={...cur};lastT=performance.now();samples=[{t:lastT,x:e.clientX,y:e.clientY}];
+  if(pts.size===2){const[a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)};}map.classList.add('grab');kick();});
+map.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2&&pinch){const[a,b]=[...pts.values()],d=Math.hypot(a.x-b.x,a.y-b.y),r=map.getBoundingClientRect();zoomAt(d/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch.d=d;moved+=99;return;}
+  const now=performance.now();lastT=now;
+  moved+=Math.abs(dx)+Math.abs(dy);tgt.tx+=dx;tgt.ty+=dy;samples.push({t:now,x:e.clientX,y:e.clientY});while(samples.length&&now-samples[0].t>120)samples.shift();kick();});
+function up(e){if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);if(pts.size<2)pinch=null;
+  if(!pts.size){dragging=false;map.classList.remove('grab');const now=performance.now();samples=samples.filter(q=>now-q.t<=140);if(samples.length>1&&moved>6){const a=samples[0],b=samples[samples.length-1],dt=Math.max(16,b.t-a.t);vel={x:(b.x-a.x)/dt*16,y:(b.y-a.y)/dt*16};const sp=Math.hypot(vel.x,vel.y),mx=38;if(sp>mx){vel.x*=mx/sp;vel.y*=mx/sp;}}else vel={x:0,y:0};tgt={...cur};kick();}}
+map.addEventListener('pointerup',up);map.addEventListener('pointercancel',up);
+const timers=new Map();
+function openIsl(x){clearTimeout(timers.get(x));document.querySelectorAll('.isl.open').forEach(o=>{if(o!==x)o.classList.remove('open')});x.classList.add('open');}
+function closeIsl(x,delay){clearTimeout(timers.get(x));timers.set(x,setTimeout(()=>x.classList.remove('open'),delay));}
+document.querySelectorAll('.isl').forEach(x=>{
+  x.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!dragging)openIsl(x);});
+  x.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')closeIsl(x,450);});
+  x.addEventListener('focusin',()=>openIsl(x));});
+map.addEventListener('click',e=>{if(e.target.closest('.ctrl,.mm,.islet,.go'))return;if(moved>6){e.preventDefault();e.stopPropagation();return;}
+  const tEl=document.elementFromPoint(e.clientX,e.clientY)||e.target;
+  if(tEl.closest('.go,.islet'))return;const isl=tEl.closest('.isl');
+  if(isl)flyTo(isl.dataset.id);else{curId=null;document.querySelectorAll('.isl.open').forEach(o=>o.classList.remove('open'));}},true);
+/* minicarte */
+const mm=document.getElementById('mm');
+mm.addEventListener('click',e=>{e.stopPropagation();const s=mm.querySelector('svg'),pt=s.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(s.getScreenCTM().inverse());
+  const hit=e.target.closest('.mmi');if(hit)flyTo(hit.dataset.id);else centerOn(q.x,q.y,cur.k);});
+/* clavier */
+document.addEventListener('keydown',e=>{if(!(map.matches(':hover')||map.contains(document.activeElement)||document.activeElement===map))return;
+  let i=ORDER.indexOf(curId),n=null;
+  if(e.key==='ArrowRight')n=i<0?'n1':(curId==='b1'?'b1':ORDER[Math.min(4,i+1)]);
+  else if(e.key==='ArrowLeft')n=i<0?'n1':(curId==='b1'?'n5':ORDER[Math.max(0,i-1)]);
+  else if(e.key==='ArrowDown'&&curId==='n5')n='b1';else if(e.key==='ArrowUp'&&curId==='b1')n='n5';
+  else if(e.key==='Escape'&&!map.classList.contains('fs')){curId=null;document.querySelectorAll('.isl.open').forEach(o=>o.classList.remove('open'));fit(false);return;}
+  if(n){e.preventDefault();flyTo(n);}});
+/* liens directs : …#volatilite */
+function fromHash(instant){const h=location.hash.slice(1);const id=Object.keys(HASH).find(k=>HASH[k]===h);if(id)flyTo(id,instant);}
+window.addEventListener('hashchange',()=>fromHash(false));
+/* boutons */
+const sec=map;
+function fsOn(){return document.fullscreenElement===sec||sec.classList.contains('fs');}
+async function toggleFs(){
+  if(fsOn()){if(document.fullscreenElement){try{await document.exitFullscreen();}catch(_){}}sec.classList.remove('fs');}
+  else{let ok=false;try{if(sec.requestFullscreen){await sec.requestFullscreen();ok=true;}}catch(_){}if(!ok)sec.classList.add('fs');}
+  setTimeout(()=>fit(false),60);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sec.classList.contains('fs')){sec.classList.remove('fs');setTimeout(()=>fit(false),60);}});
+document.querySelectorAll('.cb').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const r=map.getBoundingClientRect(),z=b.dataset.z;
+  if(z==='fit'){curId=null;fit(false);}else if(z==='fs')toggleFs();else zoomAt(z==='in'?1.35:1/1.35,r.width/2,r.height/2);}));
+let first=true;new ResizeObserver(()=>{if(first){first=false;fit(true);fromHash(true);}else if(!curId)fit(true);}).observe(map);
+
+/* volatilité : le prix défile sans fin, une plage ± a est prédite à chaque période (comme la bannière du site) */
+(function(){
+  const sv=document.querySelector('.vhc'); if(!sv) return;
+  const NS='http://www.w3.org/2000/svg', world=sv.querySelector('.vw'), path=sv.querySelector('.vp'), gB=sv.querySelector('.vb'), gE=sv.querySelector('.ve'), dot=sv.querySelector('.vd');
+  const XH=262, XL=0, STEP=4, W=64, V=30, MID=80, LO=42, HI=120, Z=1.38;
+  let s=0, cam=12, dtLast=1e6, pts=[], y=MID, sig=6.5, boxes=[], lastBox=-1e9, ready=false;
+  const rnd=()=>{ let u=0,v=0; while(!u)u=Math.random(); while(!v)v=Math.random(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
+  function sd(){ const r=pts.slice(-17); let q=0; for(let k=1;k<r.length;k++){ const d=r[k][1]-r[k-1][1]; q+=d*d; } return r.length>1?Math.sqrt(q/(r.length-1)):sig; }
+  function later(el){ if(ready) requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on'))); else el.classList.add('on'); }
+  function newBox(x){ const a=Math.min(36,Math.max(14,Z*sd()*Math.sqrt(W/STEP))), b={x,up:y-a,dn:y+a,out:false};
+    const r=document.createElementNS(NS,'rect'); r.setAttribute('class','hc-box'); r.setAttribute('x',x); r.setAttribute('y',(y-a).toFixed(1));
+    r.setAttribute('width',W); r.setAttribute('height',(2*a).toFixed(1)); r.setAttribute('rx',2); gB.appendChild(r); b.el=r; later(r); boxes.push(b); }
+  function exitAt(b,x,yy){ b.out=true; b.el.classList.add('out');
+    const c=document.createElementNS(NS,'circle'); c.setAttribute('class','hc-ex'); c.setAttribute('cx',x); c.setAttribute('cy',yy.toFixed(1)); c.setAttribute('r',4.5); gE.appendChild(c); b.ex=c; later(c); }
+  function step(x){ if(Math.random()<.04) sig=[4.5,6.5,8.5][Math.floor(Math.random()*3)];
+    y+= -0.035*(y-MID)+sig*rnd(); if(y<LO) y=2*LO-y; if(y>HI) y=2*HI-y; pts.push([x,y]);
+    if(x-lastBox>=W){ newBox(x); lastBox=x; }
+    const b=boxes[boxes.length-1]; if(b&&!b.out&&x>b.x&&x<=b.x+W&&(x-b.x)%8===0&&(y<b.up||y>b.dn)) exitAt(b,x,y); }
+  function draw(){ const head=s+XH, x0=s+XL-16;
+    while(pts.length&&pts[0][0]<x0-24) pts.shift();
+    while(boxes.length&&boxes[0].x+W<x0){ const b=boxes.shift(); b.el.remove(); if(b.ex) b.ex.remove(); }
+    const a=pts.filter(p=>p[0]<=head).pop(), b=pts.find(p=>p[0]>head)||a, u=b===a?0:(head-a[0])/(b[0]-a[0]), hy=a[1]+(b[1]-a[1])*u;
+    const P=pts.filter(p=>p[0]%8===0&&p[0]<head); P.push([+head.toFixed(2),hy]);
+    const T=0.2; let d='M'+P[0][0]+' '+P[0][1].toFixed(1);
+    for(let k=0;k<P.length-1;k++){ const p0=P[k-1]||P[k], p1=P[k], p2=P[k+1], p3=P[k+2]||p2;
+      d+=' C'+(p1[0]+(p2[0]-p0[0])*T).toFixed(1)+' '+(p1[1]+(p2[1]-p0[1])*T).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])*T).toFixed(1)+' '+(p2[1]-(p3[1]-p1[1])*T).toFixed(1)+' '+(+p2[0].toFixed(2))+' '+p2[1].toFixed(1); }
+    path.setAttribute('d',d);
+    let m=0,n=0; for(const p of pts){ if(p[0]>=x0&&p[0]<=head){ m+=p[1]; n++; } } const tgt=MID+12-(n?m/n:MID);
+    cam+=(tgt-cam)*(1-Math.exp(-dtLast/700));
+    world.setAttribute('transform','translate('+(-s).toFixed(2)+' '+cam.toFixed(2)+')'); dot.setAttribute('cy',(hy+cam).toFixed(1)); }
+  for(let x=-16;x<=XH+STEP;x+=STEP) step(x);
+  let gen=pts[pts.length-1][0]; ready=true; draw();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let prev=null;
+  function frame(t){ const dt=prev==null?16:Math.min(50,t-prev); prev=t; dtLast=dt; s+=V*dt/1000; while(gen<s+XH+STEP){ gen+=STEP; step(gen); } draw(); requestAnimationFrame(frame); }
+  requestAnimationFrame(frame);
+})();
+}</script>
 </body>
 </html>
