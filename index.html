@@ -1663,6 +1663,7 @@ html[data-c="a"] .hA,html[data-c="b"] .hB,html[data-c="c"] .hC,html[data-c="d"] 
 .curtain{position:relative;z-index:2;background:var(--bg);padding:64px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px));
 }
 .curtain>.wrap>header{display:none}
+.curtain{padding-bottom:0!important}
 .curtain footer.site-foot{margin-top:34px}
 .curtain .wrap{scroll-margin-top:0}
 /* indice de défilement */
@@ -1817,7 +1818,13 @@ html[data-k="3"] .arch .map{border-radius:24px}
   -webkit-backdrop-filter:blur(1.5px) saturate(1.15);backdrop-filter:blur(1.5px) saturate(1.15)}
 .gs-hl{display:block}
 /* logo plein, rose Uniswap */
-.gs-solid path{fill:var(--accent);stroke:var(--accent)}
+.gs-pink .pk-fill{fill:var(--pk-fill);stroke:var(--pk-fill)}
+.gs-pink .pk-glow{stroke:#fff;opacity:var(--pk-glow,.6)}
+.gs-pink .pk-line{stroke:var(--pk-line,color-mix(in srgb,var(--accent) 55%,#fff))}
+.gs-pink .pk-edge{stroke:#fff;opacity:var(--pk-edge,.9)}
+.hE .gs-pink{--pk-fill:color-mix(in srgb,var(--accent) 52%,#fff);--pk-glow:.42;--pk-edge:.85;--gs-run:#fff;--gs-run-o:.5;--gs-halo-o:.32}
+:root[data-theme="dark"] .hE .gs-pink{--pk-fill:color-mix(in srgb,var(--accent) 62%,#fff);--pk-glow:.45;--pk-edge:.75;--gs-run-o:.3;--gs-halo-o:.18}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hE .gs-pink{--pk-fill:color-mix(in srgb,var(--accent) 62%,#fff);--pk-glow:.45;--pk-edge:.75;--gs-run-o:.3;--gs-halo-o:.18}}
 /* deux lueurs qui font le tour du contour, très discrètes (comme le logo de la bannière du hub) */
 .gs-runs use{stroke:var(--gs-run,#ffffff);stroke-linecap:butt;animation-duration:12s;animation-timing-function:linear;animation-iteration-count:infinite}
 .gs-c1{opacity:var(--gs-run-o,.2)}.gs-c2{opacity:var(--gs-halo-o,.11)}
@@ -1850,6 +1857,12 @@ html[data-c="e"] .hE{display:block}
 :root[data-theme="dark"] .hE .hE-gs{--gs-tint:rgba(245,15,180,.18);--gs-sh:rgba(0,0,0,.12);--gs-refl:.12;--gs-run:#ffffff;--gs-run-o:.085;--gs-halo-o:.045}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hE .hE-gs{--gs-tint:rgba(245,15,180,.18);--gs-sh:rgba(0,0,0,.12);--gs-refl:.12;--gs-run:#ffffff;--gs-run-o:.085;--gs-halo-o:.045}}
 @media (max-width:720px){.hD .hD-gs{right:-40vw;width:110vw;height:110vw;opacity:.9}.hE .hE-gs{right:-34vw;top:auto;bottom:-14vw;width:88vw;height:88vw;transform:none}}
+
+
+/* apparition des éléments au défilement */
+.js-rv .rv-x{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rvd,0ms)}
+.js-rv .rv-x.rv-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js-rv .rv-x{opacity:1;transform:none;transition:none}}
 
 /* bouton de thème au-dessus de la page de titre */
 html[data-c="d"] .theme-sw{--on-pink:1}
@@ -1902,7 +1915,16 @@ html[data-c="d"] .theme-sw{--on-pink:1}
 <section class="ttl-pg hE" data-c="e" aria-label="Page de titre">
   <div class="hE-panel">
     <div class="hE-bg" aria-hidden="true"></div><canvas class="hE-fx" aria-hidden="true"></canvas>
-    <div class="gstar hE-gs gs-solid" aria-hidden="true"><svg viewBox="-140 -140 280 280"><path d="M-125 0 L0 0 L66.4 -124.9 C27.9 -52.4 -52 0 -125 0 Z M125 0 L0 0 L-66.4 124.9 C-27.9 52.4 52 0 125 0 Z" stroke-width="3" stroke-linejoin="round"/></svg></div>
+    <div class="gstar hE-gs gs-pink" aria-hidden="true"><svg viewBox="-140 -140 280 280"><defs>
+<path id="pkR" d="M-125 0 L0 0 L66.4 -124.9 C27.9 -52.4 -52 0 -125 0 Z M125 0 L0 0 L-66.4 124.9 C-27.9 52.4 52 0 125 0 Z" pathLength="1000"/>
+<mask id="pkM" maskUnits="userSpaceOnUse" x="-200" y="-200" width="400" height="400"><use href="#pkR" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></mask>
+<filter id="pkb1" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation=".8"/></filter>
+<filter id="pkb5" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+<filter id="pkrb" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="pkrc" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"/></filter></defs>
+<use class="pk-line" href="#pkR" fill="none" stroke-width="4.6" stroke-linejoin="round"/><use class="pk-fill" href="#pkR" stroke-width="3" stroke-linejoin="round"/>
+<g mask="url(#pkM)"><use class="pk-glow" href="#pkR" fill="none" stroke-width="7" stroke-linejoin="round" filter="url(#pkb5)"/><use class="pk-edge" href="#pkR" fill="none" stroke-width="3.2" stroke-linejoin="round" filter="url(#pkb1)"/></g>
+<g class="gs-runs"><g class="gs-cloud gs-c2" filter="url(#pkrc)"><use href="#pkR" fill="none" stroke-width="16" stroke-linejoin="round" style="stroke-dasharray:52.0 448.0;animation-name:gr20"/><use href="#pkR" fill="none" stroke-width="16" stroke-linejoin="round" style="stroke-dasharray:44.6 455.4;animation-name:gr21"/><use href="#pkR" fill="none" stroke-width="16" stroke-linejoin="round" style="stroke-dasharray:37.1 462.9;animation-name:gr22"/><use href="#pkR" fill="none" stroke-width="16" stroke-linejoin="round" style="stroke-dasharray:29.7 470.3;animation-name:gr23"/><use href="#pkR" fill="none" stroke-width="16" stroke-linejoin="round" style="stroke-dasharray:22.3 477.7;animation-name:gr24"/><use href="#pkR" fill="none" stroke-width="16" stroke-linejoin="round" style="stroke-dasharray:14.9 485.1;animation-name:gr25"/><use href="#pkR" fill="none" stroke-width="16" stroke-linejoin="round" style="stroke-dasharray:7.4 492.6;animation-name:gr26"/></g><g class="gs-cloud gs-c1" filter="url(#pkrb)"><use href="#pkR" fill="none" stroke-width="12" stroke-linejoin="round" style="stroke-dasharray:35.0 465.0;animation-name:gr10"/><use href="#pkR" fill="none" stroke-width="12" stroke-linejoin="round" style="stroke-dasharray:30.0 470.0;animation-name:gr11"/><use href="#pkR" fill="none" stroke-width="12" stroke-linejoin="round" style="stroke-dasharray:25.0 475.0;animation-name:gr12"/><use href="#pkR" fill="none" stroke-width="12" stroke-linejoin="round" style="stroke-dasharray:20.0 480.0;animation-name:gr13"/><use href="#pkR" fill="none" stroke-width="12" stroke-linejoin="round" style="stroke-dasharray:15.0 485.0;animation-name:gr14"/><use href="#pkR" fill="none" stroke-width="12" stroke-linejoin="round" style="stroke-dasharray:10.0 490.0;animation-name:gr15"/><use href="#pkR" fill="none" stroke-width="12" stroke-linejoin="round" style="stroke-dasharray:5.0 495.0;animation-name:gr16"/></g></g></svg></div>
     <span class="hE-k">Travail de maturité · Quentin Mathil</span>
     <h1 class="hE-t">Optimiser la <em>liquidité</em> concentrée.</h1>
     <p class="hE-d">Les outils interactifs d'un travail de maturité sur l'optimisation de la liquidité concentrée.</p>
@@ -1949,7 +1971,7 @@ html[data-c="d"] .theme-sw{--on-pink:1}
             <h3 class="ttl"><span class="pico" aria-hidden="true"><svg viewBox="-140 -140 280 280"><path d="M-122.0 -125.0 L-123.1 -124.8 L-124.1 -124.1 L-124.8 -123.1 L-125.0 -122.0 L-125.0 122.0 L-124.8 123.1 L-124.1 124.1 L-123.1 124.8 L-122.0 125.0 L122.0 125.0 L123.1 124.8 L124.1 124.1 L124.7 123.3 L125.0 122.2 L125.0 114.8 L124.8 114.0 L124.4 113.2 L123.7 112.5 L123.0 112.2 L122.2 112.0 L114.8 111.8 L107.6 111.4 L96.0 110.2 L88.8 109.2 L83.1 108.3 L75.9 106.9 L70.2 105.6 L64.6 104.2 L57.6 102.2 L50.7 100.0 L45.2 98.1 L38.4 95.6 L33.0 93.4 L26.3 90.5 L19.8 87.3 L10.7 82.6 L1.9 77.5 L-6.7 72.1 L-13.8 67.1 L-20.8 61.8 L-28.7 55.4 L-36.3 48.6 L-43.6 41.6 L-50.6 34.2 L-57.3 26.5 L-63.6 18.5 L-69.6 10.3 L-74.4 3.0 L-79.8 -5.7 L-84.7 -14.6 L-89.2 -23.7 L-94.0 -34.3 L-96.6 -41.1 L-98.6 -46.5 L-100.9 -53.4 L-102.6 -59.0 L-104.2 -64.6 L-105.9 -71.6 L-108.3 -83.0 L-109.2 -88.8 L-110.2 -96.0 L-111.4 -107.6 L-111.8 -114.8 L-112.0 -122.2 L-112.2 -123.0 L-112.5 -123.7 L-113.0 -124.3 L-113.7 -124.7 L-114.4 -124.9Z" fill="currentColor"/></svg></span><span>Présentation CLMM</span></h3>
             <p>Un cours interactif sur les CLMM : on part de x·y = k, on le déforme pas à pas jusqu'à Uniswap v3, et chaque formule se manipule dans des laboratoires.</p>
             <div class="tags"><span>Uniswap v2 → v3</span><span>√P et ticks</span><span>Frais</span><span>Perte impermanente</span><span>Laboratoires</span></div>
-            <div class="cta"><span class="url">dex-v3-presentation.vercel.app<br><span class="upd" data-repo="Alosoris/DEX-v3-pr-sentation">Mis à jour le <time datetime="2026-12-18">18 décembre 2026</time></span></span><span class="go">Ouvrir<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <div class="cta"><span class="url">dex-v3-presentation.vercel.app<br><span class="upd" data-repo="Alosoris/DEX-v3-pr-sentation">Mis à jour le <time datetime="2026-12-22">22 décembre 2026</time></span></span><span class="go">Ouvrir<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           </div>
         </a>
 
@@ -1971,7 +1993,7 @@ html[data-c="d"] .theme-sw{--on-pink:1}
             <h3 class="ttl"><span class="pico" aria-hidden="true"><svg viewBox="-140 -140 280 280"><path d="M-125.0 -0.0 L-125.0 -1.5 L-124.8 -3.0 L-124.6 -4.5 L-124.4 -6.1 L-124.0 -7.6 L-123.6 -9.1 L-123.1 -10.6 L-122.5 -12.1 L-121.8 -13.6 L-121.1 -15.1 L-120.3 -16.6 L-119.4 -18.1 L-118.4 -19.7 L-117.3 -21.2 L-116.2 -22.7 L-115.0 -24.2 L-113.7 -25.7 L-112.3 -27.2 L-110.9 -28.7 L-109.4 -30.2 L-107.8 -31.8 L-106.1 -33.3 L-104.3 -34.8 L-102.5 -36.3 L-100.6 -37.8 L-98.6 -39.3 L-96.5 -40.8 L-94.4 -42.3 L-92.1 -43.9 L-89.8 -45.4 L-87.5 -46.9 L-85.0 -48.4 L-82.5 -49.9 L-79.8 -51.4 L-77.1 -52.9 L-74.4 -54.5 L-71.5 -56.0 L-68.6 -57.5 L-65.6 -59.0 L-62.5 -60.5 L-59.3 -62.0 L-56.1 -63.5 L-52.8 -65.0 L-49.4 -66.6 L-45.9 -68.1 L-42.3 -69.6 L-38.7 -71.1 L-35.0 -72.6 L-31.2 -74.1 L-27.3 -75.6 L-23.4 -77.1 L-19.4 -78.7 L-15.3 -80.2 L-11.1 -81.7 L-6.8 -83.2 L-2.5 -84.7 L1.9 -86.2 L6.4 -87.7 L11.0 -89.2 L15.6 -90.8 L20.4 -92.3 L25.2 -93.8 L30.0 -95.3 L35.0 -96.8 L40.0 -98.3 L45.2 -99.8 L50.4 -101.3 L55.6 -102.8 L61.0 -104.4 L66.4 -105.9 L71.9 -107.4 L77.5 -108.9 L83.2 -110.4 L88.9 -111.9 L94.7 -113.4 L100.6 -114.9 L106.6 -116.5 L112.7 -118.0 Q125.0 -121.0 125.0 -114.0 L125.0 114.0 Q125.0 121.0 112.7 118.0 L106.6 116.5 L100.6 114.9 L94.7 113.4 L88.9 111.9 L83.2 110.4 L77.5 108.9 L71.9 107.4 L66.4 105.9 L61.0 104.4 L55.6 102.8 L50.4 101.3 L45.2 99.8 L40.0 98.3 L35.0 96.8 L30.0 95.3 L25.2 93.8 L20.4 92.3 L15.6 90.8 L11.0 89.2 L6.4 87.7 L1.9 86.2 L-2.5 84.7 L-6.8 83.2 L-11.1 81.7 L-15.3 80.2 L-19.4 78.7 L-23.4 77.1 L-27.3 75.6 L-31.2 74.1 L-35.0 72.6 L-38.7 71.1 L-42.3 69.6 L-45.9 68.1 L-49.4 66.6 L-52.8 65.0 L-56.1 63.5 L-59.3 62.0 L-62.5 60.5 L-65.6 59.0 L-68.6 57.5 L-71.5 56.0 L-74.4 54.5 L-77.1 52.9 L-79.8 51.4 L-82.5 49.9 L-85.0 48.4 L-87.5 46.9 L-89.8 45.4 L-92.1 43.9 L-94.4 42.3 L-96.5 40.8 L-98.6 39.3 L-100.6 37.8 L-102.5 36.3 L-104.3 34.8 L-106.1 33.3 L-107.8 31.8 L-109.4 30.2 L-110.9 28.7 L-112.3 27.2 L-113.7 25.7 L-115.0 24.2 L-116.2 22.7 L-117.3 21.2 L-118.4 19.7 L-119.4 18.1 L-120.3 16.6 L-121.1 15.1 L-121.8 13.6 L-122.5 12.1 L-123.1 10.6 L-123.6 9.1 L-124.0 7.6 L-124.4 6.1 L-124.6 4.5 L-124.8 3.0 L-125.0 1.5 L-125.0 0.0Z" fill="currentColor"/></svg></span><span>Étude sur la volatilité</span></h3>
             <p>Les rendements logarithmiques, quatre estimateurs de volatilité comparés, puis la conversion de σ en largeur de plage selon l'horizon de réajustement et le risque de sortie accepté. Un laboratoire applique tout cela aux données de six pools.</p>
             <div class="tags"><span>Close-to-close</span><span>Parkinson</span><span>Garman-Klass</span><span>EWMA</span><span>Largeur de plage</span><span>6 pools</span></div>
-            <div class="cta"><span class="url">volatilit-labo.vercel.app<br><span class="upd" data-repo="Alosoris/Volatilit--labo">Mis à jour le <time datetime="2026-12-18">18 décembre 2026</time></span></span><span class="go">Ouvrir<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <div class="cta"><span class="url">volatilit-labo.vercel.app<br><span class="upd" data-repo="Alosoris/Volatilit--labo">Mis à jour le <time datetime="2026-12-22">22 décembre 2026</time></span></span><span class="go">Ouvrir<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           </div>
         </a>
 
@@ -2018,7 +2040,7 @@ html[data-c="d"] .theme-sw{--on-pink:1}
       <div class="ft-col">
         <span class="ft-h">Le projet</span>
         <a href="https://github.com/Alosoris/TM-Hub" target="_blank" rel="noopener">Code source sur GitHub ↗</a>
-        <span><span class="upd" data-repo="Alosoris/TM-Hub">Dernière mise à jour : <time datetime="2026-12-18">18 décembre 2026</time></span></span>
+        <span><span class="upd" data-repo="Alosoris/TM-Hub">Dernière mise à jour : <time datetime="2026-12-24">24 décembre 2026</time></span></span>
       </div>
       <div class="ft-col">
         <span class="ft-h">Réalisation</span>
@@ -2106,7 +2128,7 @@ html[data-c="d"] .theme-sw{--on-pink:1}
 
   // outils : date du dernier commit sur GitHub (sinon on garde la date écrite dans la page)
   document.querySelectorAll('.upd[data-repo]').forEach(function(el){ const t=el.querySelector('time'); if(!t||!window.fetch) return;
-    fetch('https://api.github.com/repos/'+el.dataset.repo+'/commits?per_page=1').then(r=>r.ok?r.json():null).then(function(j){
+    fetch('https://api.github.com/repos/'+el.dataset.repo+'/commits?path=index.html&per_page=1').then(r=>r.ok?r.json():null).then(function(j){
       const d=j&&j[0]&&j[0].commit&&j[0].commit.committer&&j[0].commit.committer.date; if(!d) return; const x=new Date(d);
       t.dateTime=d; t.textContent=x.toLocaleDateString('fr-CH',{day:'numeric',month:'long',year:'numeric'}); }).catch(function(){}); });
   // pied de page : le rose pur commence au niveau des mentions
@@ -2254,6 +2276,18 @@ let first=true;new ResizeObserver(()=>{if(first){first=false;fit(true);fromHash(
 })();
 }</script>
 <script>
+/* apparition au défilement : titres de section, outils, archipel, pied de page */
+(function(){
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const sel=['.curtain .sec-head','.curtain .proj','.curtain .arch .map','.curtain .ft-grid > *','.curtain .ft-bottom'];
+  const els=[]; sel.forEach(q=>document.querySelectorAll(q).forEach(e=>{ if(!els.includes(e)) els.push(e); }));
+  if(!els.length) return;
+  document.documentElement.classList.add('js-rv');
+  els.forEach(e=>{ e.classList.add('rv-x'); const sib=[...e.parentElement.children].filter(c=>c.classList.contains('rv-x')); e.style.setProperty('--rvd',Math.min(4,sib.indexOf(e))*110+'ms'); });
+  const io=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('rv-in'); io.unobserve(en.target); } }),{rootMargin:'0px 0px -3% 0px',threshold:.05});
+  els.forEach(e=>{ const r=e.getBoundingClientRect(); if(r.top<innerHeight*.92&&r.bottom>0) e.classList.add('rv-in'); else io.observe(e); });
+})();
+
 /* E : comme dans les bannières, les cases du quadrillage deviennent des carrés arrondis autour de la souris */
 (function(){
   const pn=document.querySelector('.hE-panel'), cv=pn&&pn.querySelector('.hE-fx'); if(!cv||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
