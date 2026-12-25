@@ -1825,7 +1825,7 @@ html[data-k="3"] .arch .map{border-radius:24px}
 .gs-pink .pk-glow{stroke:#fff;opacity:var(--pk-glow,.6)}
 .gs-pink .pk-line{stroke:var(--pk-line,color-mix(in srgb,var(--accent) 55%,#fff))}
 .gs-pink .pk-edge{stroke:var(--pk-edge-c,#fff);opacity:var(--pk-edge,.9)}
-.hE .gs-pink{--pk-fill:color-mix(in srgb,#f50fb4 55%,#fff);--pk-edge:1;--pk-edge-c:color-mix(in srgb,#f50fb4 18%,#fff);--gs-run:#fff!important;--gs-run-o:.95!important;--gs-halo-o:.5!important}
+.hE .gs-pink{--pk-fill:#ff3fcf;--pk-edge:1;--pk-edge-c:color-mix(in srgb,#f50fb4 18%,#fff);--gs-run:#fff!important;--gs-run-o:.95!important;--gs-halo-o:.5!important}
 
 /* deux lueurs qui font le tour du contour, très discrètes (comme le logo de la bannière du hub) */
 .gs-runs use{stroke:var(--gs-run,#ffffff);stroke-linecap:butt;animation-duration:16s;animation-timing-function:linear;animation-iteration-count:infinite}
@@ -1886,6 +1886,9 @@ html[data-c="e"] .hE{display:block}
 :root:not([data-theme="light"]) .proj.live .viz{background:radial-gradient(90% 120% at 90% -10%,#fc72ff,transparent 60%),linear-gradient(120deg,#fa55ec,#fc6bfa 55%,#fc72ff)!important}
 }
 
+
+:root[data-theme="dark"] .hE .gs-pink{--pk-fill:#fc72ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hE .gs-pink{--pk-fill:#fc72ff}}
 /* bouton de thème au-dessus de la page de titre */
 html[data-c="d"] .theme-sw{--on-pink:1}
 /* sélecteur de concept (test seulement) */
