@@ -1875,6 +1875,17 @@ html[data-c="e"] .hE{display:block}
 /* cartes des outils : sans mots-clés */
 .proj .tags{display:none!important}
 
+
+/* mode sombre : grands aplats et titres dans le rose clair des autres sites (#fa55ec → #fc72ff, titres #fc72ff → #ffa3ff) */
+:root[data-theme="dark"] .sec-head h2{background-image:linear-gradient(64deg,#fc72ff,#ffa3ff)!important}
+:root[data-theme="dark"] footer.site-foot.foot{background:linear-gradient(180deg,var(--bg) 0,var(--bg) 52%,color-mix(in srgb,var(--bg) 86%,transparent) 66%,color-mix(in srgb,var(--bg) 58%,transparent) 80%,color-mix(in srgb,var(--bg) 24%,transparent) 92%,color-mix(in srgb,var(--bg) 0%,transparent) 100%),radial-gradient(70% 120% at 85% 110%,#fc72ff,transparent 65%),linear-gradient(120deg,#fa55ec 0%,#fc6bfa 55%,#fc72ff 100%)!important}
+:root[data-theme="dark"] .proj.live .viz{background:radial-gradient(90% 120% at 90% -10%,#fc72ff,transparent 60%),linear-gradient(120deg,#fa55ec,#fc6bfa 55%,#fc72ff)!important}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .sec-head h2{background-image:linear-gradient(64deg,#fc72ff,#ffa3ff)!important}
+:root:not([data-theme="light"]) footer.site-foot.foot{background:linear-gradient(180deg,var(--bg) 0,var(--bg) 52%,color-mix(in srgb,var(--bg) 86%,transparent) 66%,color-mix(in srgb,var(--bg) 58%,transparent) 80%,color-mix(in srgb,var(--bg) 24%,transparent) 92%,color-mix(in srgb,var(--bg) 0%,transparent) 100%),radial-gradient(70% 120% at 85% 110%,#fc72ff,transparent 65%),linear-gradient(120deg,#fa55ec 0%,#fc6bfa 55%,#fc72ff 100%)!important}
+:root:not([data-theme="light"]) .proj.live .viz{background:radial-gradient(90% 120% at 90% -10%,#fc72ff,transparent 60%),linear-gradient(120deg,#fa55ec,#fc6bfa 55%,#fc72ff)!important}
+}
+
 /* bouton de thème au-dessus de la page de titre */
 html[data-c="d"] .theme-sw{--on-pink:1}
 /* sélecteur de concept (test seulement) */
@@ -2017,7 +2028,7 @@ html[data-c="d"] .theme-sw{--on-pink:1}
             <div class="top"><span class="status on">En ligne</span></div>
             <h3 class="ttl"><span class="pico" aria-hidden="true"><svg viewBox="-140 -140 280 280"><path d="M-122.0 -125.0 L-123.1 -124.8 L-124.1 -124.1 L-124.8 -123.1 L-125.0 -122.0 L-125.0 122.0 L-124.8 123.1 L-124.1 124.1 L-123.1 124.8 L-122.0 125.0 L122.0 125.0 L123.1 124.8 L124.1 124.1 L124.7 123.3 L125.0 122.2 L125.0 114.8 L124.8 114.0 L124.4 113.2 L123.7 112.5 L123.0 112.2 L122.2 112.0 L114.8 111.8 L107.6 111.4 L96.0 110.2 L88.8 109.2 L83.1 108.3 L75.9 106.9 L70.2 105.6 L64.6 104.2 L57.6 102.2 L50.7 100.0 L45.2 98.1 L38.4 95.6 L33.0 93.4 L26.3 90.5 L19.8 87.3 L10.7 82.6 L1.9 77.5 L-6.7 72.1 L-13.8 67.1 L-20.8 61.8 L-28.7 55.4 L-36.3 48.6 L-43.6 41.6 L-50.6 34.2 L-57.3 26.5 L-63.6 18.5 L-69.6 10.3 L-74.4 3.0 L-79.8 -5.7 L-84.7 -14.6 L-89.2 -23.7 L-94.0 -34.3 L-96.6 -41.1 L-98.6 -46.5 L-100.9 -53.4 L-102.6 -59.0 L-104.2 -64.6 L-105.9 -71.6 L-108.3 -83.0 L-109.2 -88.8 L-110.2 -96.0 L-111.4 -107.6 L-111.8 -114.8 L-112.0 -122.2 L-112.2 -123.0 L-112.5 -123.7 L-113.0 -124.3 L-113.7 -124.7 L-114.4 -124.9Z" fill="currentColor"/></svg></span><span>Présentation CLMM</span></h3>
             <p>Un cours interactif sur les CLMM : on part de x·y = k, on le déforme pas à pas jusqu'à Uniswap v3, et chaque formule se manipule dans des laboratoires.</p>
-            <div class="cta"><span class="url">dex-v3-presentation.vercel.app<br><span class="upd" data-repo="Alosoris/DEX-v3-pr-sentation">Mis à jour le <time datetime="2026-12-22">22 décembre 2026</time></span></span><span class="go">Ouvrir<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <div class="cta"><span class="url">dex-v3-presentation.vercel.app<br><span class="upd" data-repo="Alosoris/DEX-v3-pr-sentation">Mis à jour le <time datetime="2026-12-25">25 décembre 2026</time></span></span><span class="go">Ouvrir<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
           </div>
         </a>
 
