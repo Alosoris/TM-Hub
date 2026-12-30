@@ -2407,6 +2407,10 @@ let first=true;new ResizeObserver(()=>{if(first){first=false;fit(true);fromHash(
       lx.putImageData(px,0,0); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(lum,0,0,cols*C,rows*C);
       const ins=1.2; ctx.globalCompositeOperation='destination-out'; ctx.fillStyle='#000';
       for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){ rr(i*C+ins,j*C+ins,C-2*ins,C-2*ins,(C/2-ins)*Math.min(1,Math.pow(v[j*cols+i],.75)*1.12)); ctx.fill(); }
+      // comme Unichain : sous l'effet, le quadrillage disparaît (un voile couleur du fond, en dégradé, passe dessous)
+      const bg=(getComputedStyle(document.documentElement).getPropertyValue('--bg')||'#fff').trim(), m=document.createElement('canvas').getContext('2d'); m.fillStyle=bg; m.fillRect(0,0,1,1); const b=m.getImageData(0,0,1,1).data;
+      for(let k=0;k<cols*rows;k++){ px.data[k*4]=b[0]; px.data[k*4+1]=b[1]; px.data[k*4+2]=b[2]; px.data[k*4+3]=Math.round(255*Math.min(1,v[k]*1.6)); }
+      lx.putImageData(px,0,0); ctx.globalCompositeOperation='destination-over'; ctx.drawImage(lum,0,0,cols*C,rows*C);
       ctx.globalCompositeOperation='source-over'; }
     if(alive||active) raf=requestAnimationFrame(frame); }
   const kick=()=>{ if(!raf) raf=requestAnimationFrame(frame); };
