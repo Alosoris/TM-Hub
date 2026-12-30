@@ -1995,17 +1995,19 @@ html footer.site-foot.foot::before{-webkit-mask-image:radial-gradient(circle var
 .intro-steps li{border:0;background:var(--field,#f7f7f7);border-radius:16px}
 :root[data-theme="dark"] .intro-steps li{background:#1e1e1e}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .intro-steps li{background:#1e1e1e}}
-/* petit logo fixe en haut à gauche (le grand logo de la page de titre s'y range en défilant) */
-.mini-brand{position:fixed;z-index:39;top:calc(env(safe-area-inset-top,0px) + 14px);left:calc(env(safe-area-inset-left,0px) + 14px);display:flex;align-items:center;gap:9px;height:36px;padding:0 14px 0 6px;border-radius:999px;text-decoration:none;color:var(--ink);
-  font-family:var(--f-display);font-weight:600;font-size:.86rem;letter-spacing:-.01em;white-space:nowrap}
-.mini-brand::before{content:"";position:absolute;inset:0;border-radius:inherit;background:color-mix(in srgb,var(--bg) 76%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 0 0 1px var(--line),0 8px 24px -14px rgba(0,0,0,.3);opacity:var(--mb-bg,0);transition:opacity .25s}
-.mini-brand svg{position:relative;width:28px;height:28px;flex:none;opacity:var(--mb-star,0)}
-.mini-brand svg path{fill:#ff3fcf;stroke:#ff3fcf;stroke-width:3;stroke-linejoin:round}
-:root[data-theme="dark"] .mini-brand svg path{fill:#fc72ff;stroke:#fc72ff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mini-brand svg path{fill:#fc72ff;stroke:#fc72ff}}
-.mini-brand span{position:relative;opacity:var(--mb-txt,0);transform:translateX(calc((1 - var(--mb-txt,0)) * -6px))}
-.mini-brand[data-off]{pointer-events:none}
-@media (max-width:560px){.mini-brand span{display:none}.mini-brand{padding:0 4px}}
+
+/* ===== Pied de page : le dégradé se termine au niveau de « Travail de maturité 2026–2027 » (--ft-end mesuré en JS) ===== */
+html footer.site-foot.foot{--fe:var(--ft-end,120px);background:linear-gradient(180deg,var(--bg) 0,color-mix(in srgb,var(--bg) 92%,transparent) calc(var(--fe)*.14),color-mix(in srgb,var(--bg) 72%,transparent) calc(var(--fe)*.36),color-mix(in srgb,var(--bg) 44%,transparent) calc(var(--fe)*.58),color-mix(in srgb,var(--bg) 17%,transparent) calc(var(--fe)*.8),transparent var(--fe)),radial-gradient(70% 120% at 85% 110%,#fc76fe,transparent 65%),linear-gradient(120deg,#f50fb4 0%,#ff3fcf 55%,#fc5cf0 100%)!important}
+:root[data-theme="dark"] footer.site-foot.foot{background:linear-gradient(180deg,var(--bg) 0,color-mix(in srgb,var(--bg) 92%,transparent) calc(var(--fe)*.14),color-mix(in srgb,var(--bg) 72%,transparent) calc(var(--fe)*.36),color-mix(in srgb,var(--bg) 44%,transparent) calc(var(--fe)*.58),color-mix(in srgb,var(--bg) 17%,transparent) calc(var(--fe)*.8),transparent var(--fe)),radial-gradient(70% 120% at 85% 110%,#fc72ff,transparent 65%),linear-gradient(120deg,#fa55ec 0%,#fc6bfa 55%,#fc72ff 100%)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) footer.site-foot.foot{background:linear-gradient(180deg,var(--bg) 0,color-mix(in srgb,var(--bg) 92%,transparent) calc(var(--fe)*.14),color-mix(in srgb,var(--bg) 72%,transparent) calc(var(--fe)*.36),color-mix(in srgb,var(--bg) 44%,transparent) calc(var(--fe)*.58),color-mix(in srgb,var(--bg) 17%,transparent) calc(var(--fe)*.8),transparent var(--fe)),radial-gradient(70% 120% at 85% 110%,#fc72ff,transparent 65%),linear-gradient(120deg,#fa55ec 0%,#fc6bfa 55%,#fc72ff 100%)!important}}
+html footer.site-foot.foot::before{-webkit-mask-image:radial-gradient(circle var(--fr,0px) at var(--fx,-999px) var(--fy,-999px),transparent 0,transparent 60%,#000 92%),linear-gradient(180deg,transparent calc(var(--fe)*.2),rgba(0,0,0,.5) calc(var(--fe)*.6),#000 var(--fe))!important;mask-image:radial-gradient(circle var(--fr,0px) at var(--fx,-999px) var(--fy,-999px),transparent 0,transparent 60%,#000 92%),linear-gradient(180deg,transparent calc(var(--fe)*.2),rgba(0,0,0,.5) calc(var(--fe)*.6),#000 var(--fe))!important}
+
+/* ===== Animation 4 : au défilement, le titre se défait (lignes vers la gauche, en décalé), le logo part vers la droite et le chapitre 01 arrive au centre ===== */
+.hE-t .hE-ln{display:block;will-change:translate}
+.hE-k,.hE-d,.hE .hE-gs,.hE .cue{will-change:translate}
+.hub-main>section:first-of-type{transform-origin:50% 0;will-change:scale,translate}
+/* les éléments qui arrivent de la droite ne créent plus de défilement horizontal sur téléphone */
+.curtain{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -2018,7 +2020,6 @@ html footer.site-foot.foot::before{-webkit-mask-image:radial-gradient(circle var
 
 
 
-<a class="mini-brand" href="#" data-off aria-label="Retour en haut de la page"><svg viewBox="-140 -140 280 280" aria-hidden="true"><path d="M-125 0 L0 0 L66.4 -124.9 C27.9 -52.4 -52 0 -125 0 Z M125 0 L0 0 L-66.4 124.9 C-27.9 52.4 52 0 125 0 Z"/></svg><span>Optimiser la liquidité concentrée</span></a>
 <section class="ttl-pg hE" data-c="e" aria-label="Page de titre">
   <div class="hE-panel">
     <div class="hE-bg" aria-hidden="true"></div><canvas class="hE-fx" aria-hidden="true"></canvas>
@@ -2033,7 +2034,7 @@ html footer.site-foot.foot::before{-webkit-mask-image:radial-gradient(circle var
 <g mask="url(#pkM)"><use class="pk-edge" href="#pkR" fill="none" stroke-width=".5" stroke-linejoin="round"/></g>
 <g class="gs-runs"><g class="gs-cloud gs-c2" filter="url(#pkrc)"><use href="#pkR" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:47.0 453.0;animation-name:gmpk20"/><use href="#pkR" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:42.2 457.8;animation-name:gmpk21"/><use href="#pkR" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:37.6 462.4;animation-name:gmpk22"/><use href="#pkR" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:33.2 466.8;animation-name:gmpk23"/><use href="#pkR" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:29.2 470.8;animation-name:gmpk24"/><use href="#pkR" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:25.3 474.7;animation-name:gmpk25"/><use href="#pkR" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:21.8 478.2;animation-name:gmpk26"/><use href="#pkR" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:18.4 481.6;animation-name:gmpk27"/><use href="#pkR" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:15.4 484.6;animation-name:gmpk28"/><use href="#pkR" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:12.6 487.4;animation-name:gmpk29"/><use href="#pkR" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:10.1 489.9;animation-name:gmpk210"/><use href="#pkR" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:7.8 492.2;animation-name:gmpk211"/><use href="#pkR" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:5.8 494.2;animation-name:gmpk212"/><use href="#pkR" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:4.1 495.9;animation-name:gmpk213"/><use href="#pkR" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:2.7 497.3;animation-name:gmpk214"/><use href="#pkR" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:1.6 498.4;animation-name:gmpk215"/><use href="#pkR" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:0.7 499.3;animation-name:gmpk216"/><use href="#pkR" fill="none" stroke-width="3.6" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:0.2 499.8;animation-name:gmpk217"/></g><g class="gs-cloud gs-c1" filter="url(#pkrb)"><use href="#pkR" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:31.0 469.0;animation-name:gmpk10"/><use href="#pkR" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:27.8 472.2;animation-name:gmpk11"/><use href="#pkR" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:24.8 475.2;animation-name:gmpk12"/><use href="#pkR" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:21.9 478.1;animation-name:gmpk13"/><use href="#pkR" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:19.2 480.8;animation-name:gmpk14"/><use href="#pkR" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:16.7 483.3;animation-name:gmpk15"/><use href="#pkR" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:14.3 485.7;animation-name:gmpk16"/><use href="#pkR" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:12.2 487.8;animation-name:gmpk17"/><use href="#pkR" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:10.1 489.9;animation-name:gmpk18"/><use href="#pkR" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:8.3 491.7;animation-name:gmpk19"/><use href="#pkR" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:6.6 493.4;animation-name:gmpk110"/><use href="#pkR" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:5.2 494.8;animation-name:gmpk111"/><use href="#pkR" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:3.8 496.2;animation-name:gmpk112"/><use href="#pkR" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:2.7 497.3;animation-name:gmpk113"/><use href="#pkR" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:1.8 498.2;animation-name:gmpk114"/><use href="#pkR" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:1.0 499.0;animation-name:gmpk115"/><use href="#pkR" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:0.5 499.5;animation-name:gmpk116"/><use href="#pkR" fill="none" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.177" style="stroke-dasharray:0.1 499.9;animation-name:gmpk117"/></g></g></svg></div>
     <span class="hE-k">Travail de maturité · Quentin Mathil</span>
-    <h1 class="hE-t">Optimiser la <em>liquidité</em> concentrée.</h1>
+    <h1 class="hE-t"><span class="hE-ln">Optimiser la</span> <span class="hE-ln"><em>liquidité</em></span> <span class="hE-ln">concentrée.</span></h1>
     <p class="hE-d">Un travail de maturité sur les DEX à liquidité concentrée : comment placer et gérer ses fonds pour toucher le plus de frais possible, sans prendre trop de risques.</p>
     <a class="cue" href="#contenu"><span>Défiler</span><i></i></a>
   </div>
@@ -2545,33 +2546,34 @@ let first=true;new ResizeObserver(()=>{if(first){first=false;fit(true);fromHash(
 })();
 </script>
 <script>
-/* animation 3 : en défilant, le grand logo de la page de titre rétrécit et glisse vers le coin en haut à gauche, où il reste en petit logo fixe */
+/* pied de page : mesure la hauteur de la ligne « Travail de maturité 2026–2027 » pour y terminer le dégradé */
 (function(){
-  const g=document.querySelector('.hE .hE-gs'), mb=document.querySelector('.mini-brand'), pn=document.querySelector('.hE-panel'); if(!g||!mb||!pn) return;
-  const ms=mb.querySelector('svg'), rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let O0,C0,w0,H=1,ok=false;
-  function measure(){ g.style.transform=''; g.style.opacity=''; const y=scrollY, r=g.getBoundingClientRect(), pr=pn.getBoundingClientRect();
-    w0=r.width; C0={x:r.left+r.width/2,y:r.top+r.height/2+y};
-    O0={x:pr.left+g.offsetLeft+g.offsetWidth/2,y:pr.top+g.offsetTop+g.offsetHeight/2+y}; H=pn.offsetHeight; ok=w0>10; }
-  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, clamp=v=>Math.max(0,Math.min(1,v));
+  const f=document.querySelector('footer.site-foot'); if(!f) return;
+  const t=f.querySelector('.ft-brand p')||f.querySelector('p');
+  function m(){ if(!t) return; const y=t.getBoundingClientRect().top-f.getBoundingClientRect().top; if(y>10) f.style.setProperty('--ft-end',Math.round(y+6)+'px'); }
+  m(); addEventListener('load',m); addEventListener('resize',m); if(document.fonts) document.fonts.ready.then(m);
+})();
+</script>
+<script>
+/* animation 4 : le titre se défait au défilement */
+(function(){
+  const pn=document.querySelector('.hE-panel'); if(!pn) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const parts=[document.querySelector('.hE-k'),...document.querySelectorAll('.hE-t .hE-ln'),document.querySelector('.hE-d')].filter(Boolean);
+  const gs=document.querySelector('.hE .hE-gs'), cue=document.querySelector('.hE .cue');
+  const ch=document.querySelector('.hub-main>section:first-of-type');
+  const clamp=v=>Math.max(0,Math.min(1,v)), ease=t=>1-Math.pow(1-t,3), easeIn=t=>t*t*t*(t*(6*t-15)+10);
   function upd(){
-    const y=scrollY, p=clamp(y/(H*.62)), e=ease(p);
-    if(ok&&!rm&&p>0&&p<1){
-      const m=ms.getBoundingClientRect(), T={x:m.left+m.width/2,y:m.top+m.height/2}, s=1+(m.width/w0-1)*e;
-      const Cr={x:C0.x,y:C0.y-y}, O={x:O0.x,y:O0.y-y}, V={x:Cr.x+(T.x-Cr.x)*e,y:Cr.y+(T.y-Cr.y)*e};
-      const tx=V.x-O.x-s*(Cr.x-O.x), ty=V.y-O.y-s*(Cr.y-O.y);
-      g.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+s.toFixed(4)+') '+base; g.style.opacity='';
-    } else { g.style.transform=''; g.style.opacity=p>=1?'0':''; }
-    const done=p>=1;
-    mb.style.setProperty('--mb-star',done?1:0); mb.style.setProperty('--mb-txt',clamp((y-H*.62)/(H*.18)).toFixed(3)); mb.style.setProperty('--mb-bg',clamp((y-H*.6)/(H*.15)).toFixed(3));
-    if(done) mb.removeAttribute('data-off'); else mb.setAttribute('data-off','');
+    const H=pn.offsetHeight||innerHeight, y=scrollY, p=clamp(y/(H*.75)), W=innerWidth;
+    parts.forEach((e,k)=>{ const q=easeIn(clamp((p-k*.07)/.62));
+      e.style.translate=(-q*W*(.55+k*.06)).toFixed(1)+'px 0'; e.style.filter=q>0?'opacity('+(1-q).toFixed(3)+')':''; });
+    if(gs){ const q=easeIn(clamp((p-.04)/.7)); gs.style.translate=(q*W*.6).toFixed(1)+'px 0'; gs.style.rotate=(q*14).toFixed(2)+'deg'; gs.style.filter=q>0?'opacity('+(1-q*.9).toFixed(3)+')':''; }
+    if(cue){ cue.style.filter='opacity('+(1-clamp(p*4)).toFixed(3)+')'; }
+    if(ch){ const r=ch.getBoundingClientRect(), q=ease(clamp(1-(r.top-innerHeight*.12)/(innerHeight*.8)));
+      ch.style.scale=(0.9+.1*q).toFixed(4); ch.style.translate='0 '+((1-q)*70).toFixed(1)+'px'; }
   }
-  let base='';
-  function init(){ measure(); base=getComputedStyle(g).transform; if(base==='none') base=''; upd(); }
-  let raf=0; addEventListener('scroll',()=>{ if(!raf) raf=requestAnimationFrame(()=>{ raf=0; upd(); }); },{passive:true});
-  addEventListener('resize',()=>{ const y=scrollY; init(); });
-  mb.addEventListener('click',e=>{ e.preventDefault(); scrollTo({top:0,behavior:rm?'auto':'smooth'}); });
-  requestAnimationFrame(()=>requestAnimationFrame(init)); addEventListener('load',init);
+  let raf=0; const go=()=>{ if(!raf) raf=requestAnimationFrame(()=>{ raf=0; upd(); }); };
+  addEventListener('scroll',go,{passive:true}); addEventListener('resize',go); upd();
 })();
 </script>
 </body>
