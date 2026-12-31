@@ -2586,16 +2586,20 @@ let first=true;new ResizeObserver(()=>{if(first){first=false;fit(true);fromHash(
   const ch=document.querySelector('.hub-main>section:first-of-type');
   const clamp=v=>Math.max(0,Math.min(1,v)), ease=t=>1-Math.pow(1-t,3), easeIn=t=>t*t*t*(t*(6*t-15)+10);
   function upd(){
-    const H=pn.offsetHeight||innerHeight, y=scrollY, p=clamp(y/(H*1.25)), W=innerWidth;
+    const H=pn.offsetHeight||innerHeight, y=cur, p=clamp(y/(H*1.25)), W=innerWidth;
     parts.forEach((e,k)=>{ const q=easeIn(clamp((p-k*.09)/.7));
       e.style.translate=(-q*W*(.55+k*.06)).toFixed(1)+'px 0'; e.style.filter=q>0?'opacity('+(1-q).toFixed(3)+')':''; });
     if(gs){ const q=easeIn(clamp((p-.04)/.85)); gs.style.translate=(q*W*.6).toFixed(1)+'px 0'; gs.style.filter=q>0?'opacity('+(1-q*.9).toFixed(3)+')':''; }
     if(cue){ cue.style.filter='opacity('+(1-clamp(p*4)).toFixed(3)+')'; }
-    if(ch){ const r=ch.getBoundingClientRect(), q=ease(clamp(1-(r.top-innerHeight*.12)/(innerHeight*1.2)));
+    if(ch){ const r=ch.getBoundingClientRect(), top=r.top+(scrollY-cur), q=ease(clamp(1-(top-innerHeight*.12)/(innerHeight*1.2)));
       ch.style.scale=(0.9+.1*q).toFixed(4); ch.style.translate='0 '+((1-q)*70).toFixed(1)+'px'; }
   }
-  let raf=0; const go=()=>{ if(!raf) raf=requestAnimationFrame(()=>{ raf=0; upd(); }); };
-  addEventListener('scroll',go,{passive:true}); addEventListener('resize',go); upd();
+  // lissage : la valeur utilisée suit la position réelle en douceur, pour éviter les à-coups des crans de la molette
+  let cur=scrollY, raf=0, last=0;
+  function tick(t){ const dt=last?Math.min(64,t-last):16; last=t; const k=1-Math.pow(1-.14,dt/16.67), d=scrollY-cur;
+    cur=Math.abs(d)<.4?scrollY:cur+d*k; upd(); raf=cur!==scrollY?requestAnimationFrame(tick):0; if(!raf) last=0; }
+  const go=()=>{ if(!raf) raf=requestAnimationFrame(tick); };
+  addEventListener('scroll',go,{passive:true}); addEventListener('resize',()=>{ cur=scrollY; upd(); }); upd();
 })();
 </script>
 </body>
